@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Younes El Matar — CV</title>
+<meta name="claude:search" content="CV interactif d'un spécialiste en génie industriel : parcours sur une échelle de temps cliquable, chiffres clés, portefeuilles de projets en onglets et compétences filtrables. Page claire aux tons aluminium avec un accent orange, inspirée d'un instrument de mesure. Aussi appelé curriculum vitae en ligne ou portfolio professionnel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#0d0d0e,#ececee);--mute:light-dark(#55585e,#9a9da3);--line:light-dark(#c9cbd0,#33363b);--acc:#ff4f00;--accInk:light-dark(#c73d00,#ff7a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:22px}
+a{color:var(--accInk)}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:40px 0 48px}
+.id{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:end}
+.id h1{font-size:clamp(38px,6vw,52px)}
+.id p{margin:8px 0 0;font-size:18px;color:var(--mute)}
+.ct{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
+.ct span,.ct a{white-space:nowrap}
+.read{margin:44px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px;align-items:end}
+.big{font-size:clamp(52px,8vw,100px);font-weight:700;line-height:.9;letter-spacing:-.03em}
+.big small{font-size:.32em;font-weight:500;letter-spacing:0;color:var(--mute);display:block;margin-top:10px}
+#rd h3{font-size:22px;margin-bottom:6px}
+#rd .when{color:var(--accInk);font-weight:600;font-size:14px}
+#rd p{margin:6px 0 0;max-width:60ch}
+.scale{position:relative;margin-top:36px;height:96px}
+.rule{position:absolute;left:0;right:0;top:44px;height:2px;background:var(--ink)}
+.tick{position:absolute;top:36px;width:1px;height:18px;background:var(--ink)}
+.yr{position:absolute;top:60px;font-size:13px;color:var(--mute);transform:translateX(-50%)}
+.mk{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;min-width:44px}
+.mk b{font-size:13px;font-weight:500;white-space:nowrap;color:var(--mute)}
+.mk i{width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);margin-top:2px}
+.mk[aria-pressed=true] b{color:var(--ink);font-weight:600}
+.mk[aria-pressed=true] i{background:var(--acc);border-color:var(--acc);transform:scale(1.35)}
+.mk.f i{border-style:dashed}
+.hint{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:760px){.read{grid-template-columns:minmax(0,1fr)}.mk b{display:none}.mk[aria-pressed=true] b{display:block}}
+</style>
+<header class="top"><div class="w">
+  <div class="id">
+    <div>
+      <h1>Younes El Matar, CPI</h1>
+      <p>Génie industriel · amélioration continue · gestion de projets manufacturiers</p>
+    </div>
+    <div class="ct">
+      <span>+1 (514) 557-8708</span>
+      <a href="mailto:youneselmatar@gmail.com">youneselmatar@gmail.com</a>
+      <span>Permis de conduire</span>
+    </div>
+  </div>
+  <div class="read">
+    <div class="big"><span style="white-space:nowrap">720 k$ US</span><small>d'économies réalisées chez ABB en 2025 et 2026</small></div>
+    <div id="rd" aria-live="polite"></div>
+  </div>
+  <div class="scale" id="sc" role="group" aria-label="Parcours, de 2021 à 2027"><div class="rule"></div></div>
+  <p class="hint">Cliquez sur une étape du parcours, ou utilisez les flèches gauche et droite.</p>
+</div></header>
+
+<style>
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.kpi div{background:var(--card);padding:22px 20px}
+.kpi b{display:block;font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1}
+.kpi span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
+.kpi div:first-child b{color:var(--accInk)}
+@media(max-width:760px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prof{font-size:18px;max-width:68ch;margin:0 0 28px}
+</style>
+<section><div class="w">
+  <h2>Profil</h2>
+  <p class="prof">CPI en génie industriel (Polytechnique Montréal) avec une expérience terrain en usine, de l'atelier d'assemblage jusqu'au comité exécutif. Je pilote des portefeuilles de réduction des coûts avec des équipes multidisciplinaires et je livre des résultats chiffrés.</p>
+  <div class="kpi">
+    <div><b>720 k$ US</b><span>économies réalisées chez ABB (300 k$ en 2025, 420 k$ en 2026)</span></div>
+    <div><b>+15 %</b><span>productivité d'un poste d'assemblage chez Bombardier</span></div>
+    <div><b>358</b><span>demandes de changement suivies dans mes tableaux de bord</span></div>
+    <div><b>3</b><span>portefeuilles pilotés : CIP, VE, BCP</span></div>
+  </div>
+</div></section>
+
+<style>
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px 48px;margin-bottom:44px}
+.job h3{font-size:24px}
+.job .meta{color:var(--mute);font-size:15px;margin-top:6px}
+.job ul{margin:0;padding-left:20px}
+.job li{margin-bottom:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;border-radius:999px;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.pane{background:var(--card);border:1px solid var(--line);padding:22px 24px;margin-bottom:22px}
+.pane h4{margin:0 0 6px;font-size:19px}
+.pane p{margin:0 0 10px;max-width:70ch}
+.pane .tag{color:var(--accInk);font-weight:600;font-size:14px}
+.bars{display:grid;gap:10px;margin-top:6px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:15px}
+.bar div{height:22px;background:var(--line)}
+.bar div i{display:block;height:100%;background:var(--ink)}
+.bar.hi div i{background:var(--acc)}
+.bar b{text-align:right;font-weight:600;white-space:nowrap}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:3.5em minmax(0,1fr) 6em}}
+</style>
+<section id="experience"><div class="w">
+  <h2>Expérience</h2>
+
+  <div class="job">
+    <div>
+      <h3>ABB</h3>
+      <div class="meta">Spécialiste en ingénierie manufacturière et chef de projets<br>Division Éclairage d'urgence · 2024 – aujourd'hui</div>
+    </div>
+    <div>
+      <div class="tabs" role="tablist" aria-label="Portefeuilles et responsabilités chez ABB" id="tb"></div>
+      <div class="pane" role="tabpanel" id="pn" aria-live="polite"></div>
+      <h4 style="margin:0 0 10px;font-size:17px">Économies réalisées par année</h4>
+      <div class="bars">
+        <div class="bar"><span>2025</span><div><i style="width:71.4%"></i></div><b>300 k$ US</b></div>
+        <div class="bar hi"><span>2026</span><div><i style="width:100%"></i></div><b>420 k$ US</b></div>
+      </div>
+      <p style="color:var(--mute);font-size:15px;margin:10px 0 0">+40 % d'une année à l'autre, sur les trois portefeuilles réunis.</p>
+    </div>
+  </div>
+
+  <div class="job">
+    <div>
+      <h3>Bombardier</h3>
+      <div class="meta">Stagiaire en amélioration continue et gestion de projet<br>2023 – 2024</div>
+    </div>
+    <ul>
+      <li><b>+15 % de productivité</b> sur un poste d'assemblage : standardisation des rangements et des outillages (5S), balancement du poste et révision complète de la séquence d'assemblage.</li>
+      <li>Études de temps détaillées pour appuyer le balancement des postes.</li>
+      <li>Kaizen et ateliers de résolution de problèmes avec les équipes de production.</li>
+    </ul>
+  </div>
+
+  <div class="job" style="margin-bottom:0">
+    <div>
+      <h3>Canadian Tire</h3>
+      <div class="meta">Superviseur<br>2022 – 2024</div>
+    </div>
+    <ul>
+      <li>Formation et encadrement du personnel, répartition des tâches, qualité du travail et du service à la clientèle.</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 48px;align-items:start}
+.cr p{margin:0 0 12px;max-width:60ch}
+.cr .bar{grid-template-columns:9.5em minmax(0,1fr) 3em}
+@media(max-width:760px){.cr{grid-template-columns:minmax(0,1fr)}.cr .bar{grid-template-columns:8em minmax(0,1fr) 2.6em}}
+</style>
+<section id="changements"><div class="w">
+  <h2>358 demandes de changement suivies</h2>
+  <div class="cr">
+    <div>
+      <p>Chez ABB, je gère le processus de demandes de changement avec une équipe multidisciplinaire : revue, analyse, approbation et implantation.</p>
+      <p>J'ai conçu les tableaux de bord qui suivent chaque type de demande : créations et fermetures de la semaine, statuts, priorités, ancienneté et délai d'exécution.</p>
+    </div>
+    <div class="bars" id="crb"></div>
+  </div>
+</div></section>
+
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.flt button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);border-radius:999px}
+.flt button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff;font-weight:600}
+.sk{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.sk li{padding:8px 14px;background:var(--card);border:1px solid var(--line);font-size:15px}
+</style>
+<section id="competences"><div class="w">
+  <h2>Compétences</h2>
+  <div class="flt" id="fl" role="group" aria-label="Filtrer les compétences"></div>
+  <ul class="sk" id="sk"></ul>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.two h3{font-size:20px;margin-bottom:10px}
+.two p{margin:0 0 8px}
+.two .m{color:var(--mute);font-size:15px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:var(--bg);padding:40px 0}
+footer a{color:var(--acc)}
+footer .ct{font-size:16px;margin-top:12px}
+</style>
+<section><div class="w two">
+  <div>
+    <h2>Formation</h2>
+    <h3>Baccalauréat en génie industriel</h3>
+    <p class="m">Polytechnique Montréal · 2021 – 2025</p>
+    <h3 style="margin-top:20px">Candidat à la profession d'ingénieur (CPI)</h3>
+    <p class="m">Ordre des ingénieurs du Québec · examen professionnel prévu en 2027</p>
+  </div>
+  <div>
+    <h2>Projet et langues</h2>
+    <h3>Centre de distribution alimentaire (2023)</h3>
+    <p>Plan d'aménagement et flux du bâtiment dans AutoCAD, modèle 3D des postes de travail (SketchUp, CATIA), planification Gantt et stage-gate.</p>
+    <h3 style="margin-top:20px">Langues</h3>
+    <p>Français et anglais, maîtrisés à l'écrit et à l'oral.</p>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <h2 style="margin:0">Discutons de votre prochain projet d'amélioration continue</h2>
+  <div class="ct"><span>+1 (514) 557-8708</span><a href="mailto:youneselmatar@gmail.com">youneselmatar@gmail.com</a></div>
+</div></footer>
+
+<script>
+{
+const steps=[
+ {y:2021.7,l:'Polytechnique',w:'2021',t:'Arrivée à Polytechnique Montréal',p:"Début du baccalauréat en génie industriel : gestion de projet, simulation (Arena, AnyLogic), conception (CATIA, SolidWorks, AutoCAD)."},
+ {y:2022.5,l:'Canadian Tire',w:'2022 – 2024',t:'Superviseur, Canadian Tire',p:"Premières responsabilités de gestion : former le personnel, répartir les tâches et garantir la qualité du service."},
+ {y:2023.4,l:'Bombardier',w:'2023 – 2024',t:'Stagiaire en amélioration continue, Bombardier',p:"+15 % de productivité sur un poste d'assemblage grâce au 5S, à la standardisation des outillages et au balancement de la séquence."},
+ {y:2024.5,l:'ABB',w:'2024 – aujourd\'hui',t:'Spécialiste en ingénierie manufacturière, ABB',p:"Pilotage des portefeuilles CIP, VE et BCP et du processus de demandes de changement. 300 k$ US d'économies en 2025, 420 k$ US en 2026."},
+ {y:2025.8,l:'Diplôme',w:'2025',t:'Baccalauréat en génie industriel',p:"Diplôme de Polytechnique Montréal, puis inscription à l'Ordre des ingénieurs du Québec comme CPI."},
+ {y:2027.2,l:'Examen OIQ',w:'2027',t:'Examen professionnel de l\'OIQ',p:"Étape prévue en 2027 pour obtenir le titre d'ingénieur.",f:1}
+];
+const y0=2021,y1=2027.6,pos=y=>((y-y0)/(y1-y0)*100);
+const sc=document.getElementById('sc'),rd=document.getElementById('rd');
+let h='';
+for(let y=2021;y<=2027;y++)h+=`<div class="tick" style="left:${pos(y)}%"></div><div class="yr" style="left:${pos(y)}%">${y}</div>`;
+h+=steps.map((s,i)=>`<button class="mk${s.f?' f':''}" style="left:${pos(s.y)}%" data-i="${i}" aria-pressed="false" aria-label="${s.t}"><b>${s.l}</b><i></i></button>`).join('');
+sc.insertAdjacentHTML('beforeend',h);
+const mks=[...sc.querySelectorAll('.mk')];
+let cur=3;
+const show=i=>{cur=i;mks.forEach((m,j)=>m.setAttribute('aria-pressed',j===i));const s=steps[i];rd.innerHTML=`<div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.p}</p>`};
+mks.forEach((m,i)=>m.addEventListener('click',()=>show(i)));
+sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=Math.max(0,Math.min(steps.length-1,cur+(e.key==='ArrowRight'?1:-1)));show(n);mks[n].focus()}});
+show(3);
+
+const tabs=[
+ {k:'CIP',n:'Réduction des coûts (CIP)',p:"Trouver et implanter des baisses de coût des produits sans modifier leur conception ni leur architecture, avec une équipe de génie mécanique et électronique, qualité, codes et normes, gestion de produit et approvisionnement stratégique."},
+ {k:'VE',n:'Ingénierie de la valeur (VE)',p:"Projets de 5 à 15 mois pouvant aller jusqu'à la reconception complète d'un produit, pour un impact plus fort sur les économies annuelles par projet."},
+ {k:'BCP',n:'Continuité des affaires (BCP)',p:"Solutions et conceptions alternatives pour les composants en fin de vie, afin de garder les produits sur le marché."},
+ {k:'Gestion',n:'Pilotage et reddition de comptes',p:"Séances d'idéation interdépartementales pour bâtir la feuille de route annuelle, analyses de rentabilité et études de faisabilité, suivi du budget et des dépenses, présentation mensuelle au comité exécutif."},
+ {k:'Production',n:'Soutien à la production',p:"Résolution des problèmes quotidiens de procédés et d'erreurs de nomenclature (BOM), soutien à l'équipe manufacturière de 13 personnes et participation aux réunions de gestion visuelle des autres départements."}
+];
+const tb=document.getElementById('tb'),pn=document.getElementById('pn');
+tb.innerHTML=tabs.map((t,i)=>`<button role="tab" id="t${i}" aria-controls="pn" aria-selected="false">${t.k}</button>`).join('');
+const tbs=[...tb.children];
+const tab=i=>{tbs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});pn.setAttribute('aria-labelledby','t'+i);pn.innerHTML=`<h4>${tabs[i].n}</h4><p>${tabs[i].p}</p>`};
+tbs.forEach((b,i)=>b.addEventListener('click',()=>tab(i)));
+tb.addEventListener('keydown',e=>{const i=tbs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:tbs.length-1))%tbs.length;tab(n);tbs[n].focus()}});
+tab(0);
+
+const cr=[['Notifications (PCN)',207],['Réactivations de pièces',105],['Demandes d\'ingénierie (ECR)',46]];
+document.getElementById('crb').innerHTML=cr.map((c,i)=>`<div class="bar${i===0?' hi':''}"><span>${c[0]}</span><div><i style="width:${c[1]/207*100}%"></i></div><b>${c[1]}</b></div>`).join('');
+
+const cats={lean:'Lean',proj:'Gestion de projets',manu:'Ingénierie manufacturière',lead:'Leadership',outil:'Outils et logiciels'};
+const sk=[
+ ['5S','lean'],['Kaizen','lean'],['Travail standardisé','lean'],['Études de temps','lean'],['Balancement de postes','lean'],['Résolution de problèmes','lean'],
+ ['Analyses de rentabilité','proj'],['Études de faisabilité','proj'],['Suivi budgétaire','proj'],['Feuilles de route','proj'],['Stage-gate','proj'],['Gantt','proj'],['Reddition de comptes à la direction','proj'],
+ ['Réduction des coûts','manu'],['Ingénierie de la valeur','manu'],['Changements d\'ingénierie (ECR, PCN)','manu'],['Gestion de l\'obsolescence','manu'],['Nomenclatures (BOM)','manu'],
+ ['Équipes multidisciplinaires','lead'],['Animation d\'idéation','lead'],['Gestion du changement','lead'],['Négociation','lead'],
+ ['SolidWorks','outil'],['AutoCAD','outil'],['CATIA','outil'],['Onshape','outil'],['SketchUp','outil'],['Arena','outil'],['AnyLogic','outil'],['SAP (ERP)','outil'],['Power BI','outil'],['Python','outil'],['VBA','outil'],['SQL','outil'],['HTML','outil'],['Excel','outil'],['Access','outil'],['Visio','outil'],['MS Project','outil'],['Planner','outil'],['Wrike','outil']
+];
+const fl=document.getElementById('fl'),skl=document.getElementById('sk');
+const keys=['tout',...Object.keys(cats)];
+fl.innerHTML=keys.map(k=>`<button data-k="${k}" aria-pressed="false">${k==='tout'?'Tout':cats[k]}</button>`).join('');
+const fb=[...fl.children];
+const filt=k=>{fb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));skl.innerHTML=sk.filter(s=>k==='tout'||s[1]===k).map(s=>`<li>${s[0]}</li>`).join('')};
+fb.forEach(b=>b.addEventListener('click',()=>filt(b.dataset.k)));
+filt('tout');
+}
+</script>
+</body>
+</html>
