@@ -4,275 +4,664 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Younes El Matar — CV</title>
-<meta name="claude:search" content="CV interactif d'un spécialiste en génie industriel : parcours sur une échelle de temps cliquable, chiffres clés, portefeuilles de projets en onglets et compétences filtrables. Page claire aux tons aluminium avec un accent orange, inspirée d'un instrument de mesure. Aussi appelé curriculum vitae en ligne ou portfolio professionnel.">
+<meta name="claude:search" content="CV web interactif d'un spécialiste en génie industriel : engrenages animés, cartes de réalisations qui se soulèvent et se retournent, mini-jeux de contrôle qualité et de balancement de ligne, terminal de commandes. Thème aluminium et anthracite avec un accent orange. Aussi appelé curriculum vitae en ligne ou portfolio professionnel.">
+<meta name="description" content="CV interactif de Younes El Matar, CPI en génie industriel : amélioration continue, réduction des coûts et gestion de projets manufacturiers.">
+<meta property="og:title" content="Younes El Matar, CPI — Génie industriel">
+<meta property="og:description" content="Amélioration continue, réduction des coûts et gestion de projets manufacturiers. CV interactif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#0d0d0e,#ececee);--mute:light-dark(#55585e,#9a9da3);--line:light-dark(#c9cbd0,#33363b);--acc:#ff4f00;--accInk:light-dark(#c73d00,#ff7a3d)}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#111214);--card:light-dark(#f7f7f8,#1b1d20);--ink:light-dark(#0d0d0e,#ececee);--mute:light-dark(#55585e,#9a9da3);--line:light-dark(#c9cbd0,#2f3236);--grid:light-dark(rgba(13,13,14,.07),rgba(236,236,238,.05));--acc:#ff4f00;--accInk:light-dark(#c73d00,#ff7a3d);--bkAcc:light-dark(#ff6a2b,#c73d00);--glow:rgba(255,79,0,.45)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:600;line-height:1.05;margin:0}
-h2{font-size:clamp(26px,4vw,36px);margin-bottom:22px}
+h2{font-size:clamp(30px,4.6vw,46px);letter-spacing:-.025em;margin-bottom:12px}
+.lead{color:var(--mute);margin:0 0 32px;max-width:62ch;font-size:17px}
 a{color:var(--accInk)}
 .w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-section{padding:56px 0;border-top:1px solid var(--line)}
+section{padding:80px 0}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.band{--bg:#111214;--card:#1b1d20;--ink:#ececee;--mute:#9a9da3;--line:#2f3236;--grid:rgba(236,236,238,.05);--accInk:#ff7a3d;color-scheme:dark;background:var(--bg);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:transparent;font-weight:500;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -12px var(--glow)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.rv.in{animation:rv .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rv{from{opacity:0;transform:translateY(28px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.top{padding:40px 0 48px}
-.id{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:end}
-.id h1{font-size:clamp(38px,6vw,52px)}
-.id p{margin:8px 0 0;font-size:18px;color:var(--mute)}
-.ct{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
-.ct span,.ct a{white-space:nowrap}
-.read{margin:44px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px;align-items:end}
-.big{font-size:clamp(52px,8vw,100px);font-weight:700;line-height:.9;letter-spacing:-.03em}
-.big small{font-size:.32em;font-weight:500;letter-spacing:0;color:var(--mute);display:block;margin-top:10px}
-#rd h3{font-size:22px;margin-bottom:6px}
-#rd .when{color:var(--accInk);font-weight:600;font-size:14px}
-#rd p{margin:6px 0 0;max-width:60ch}
-.scale{position:relative;margin-top:36px;height:96px}
-.rule{position:absolute;left:0;right:0;top:44px;height:2px;background:var(--ink)}
-.tick{position:absolute;top:36px;width:1px;height:18px;background:var(--ink)}
-.yr{position:absolute;top:60px;font-size:13px;color:var(--mute);transform:translateX(-50%)}
-.mk{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;min-width:44px}
-.mk b{font-size:13px;font-weight:500;white-space:nowrap;color:var(--mute)}
-.mk i{width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);margin-top:2px}
-.mk[aria-pressed=true] b{color:var(--ink);font-weight:600}
-.mk[aria-pressed=true] i{background:var(--acc);border-color:var(--acc);transform:scale(1.35)}
-.mk.f i{border-style:dashed}
-.hint{font-size:13px;color:var(--mute);margin:0}
-@media(max-width:760px){.read{grid-template-columns:minmax(0,1fr)}.mk b{display:none}.mk[aria-pressed=true] b{display:block}}
+#pg{position:fixed;top:0;left:0;width:100%;height:3px;transform-origin:0 50%;transform:scaleX(0);background:var(--acc);box-shadow:0 0 14px var(--glow);z-index:30}
+nav{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:20}
+nav .w{display:flex;align-items:center;gap:20px;min-height:62px}
+nav b{font-weight:600;white-space:nowrap}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto}
+nav .scroll a{flex:none;color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px;transition:color .2s,background .2s}
+nav .scroll a:hover,nav .scroll a.on{color:var(--ink);background:var(--card)}
+nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+@media(max-width:600px){nav b{display:none}nav .scroll{margin-inline-start:0}}
 </style>
-<header class="top"><div class="w">
-  <div class="id">
-    <div>
-      <h1>Younes El Matar, CPI</h1>
-      <p>Génie industriel · amélioration continue · gestion de projets manufacturiers</p>
-    </div>
-    <div class="ct">
-      <span>+1 (514) 557-8708</span>
-      <a href="mailto:youneselmatar@gmail.com">youneselmatar@gmail.com</a>
-      <span>Permis de conduire</span>
+<div id="pg"></div>
+<nav aria-label="Sections"><div class="w"><b>Younes El Matar</b><div class="scroll">
+<a href="#parcours">Parcours</a><a href="#realisations">Réalisations</a><a href="#experience">Expérience</a><a href="#atelier">Atelier</a><a href="#competences">Compétences</a><a href="#contact">Contact</a>
+</div></div></nav>
+
+<style>
+.hero{padding:56px 0 64px;background:radial-gradient(circle at 76% 46%,rgba(255,79,0,.17),transparent 40%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 48px;align-items:center}
+.hero h1{font-size:clamp(42px,6.6vw,68px);letter-spacing:-.04em}
+.hero .t{margin:16px 0 0;font-size:clamp(18px,2vw,21px);color:var(--accInk);font-weight:500}
+.hero .p{margin:18px 0 0;font-size:18px;max-width:50ch}
+.ct{display:flex;flex-wrap:wrap;gap:6px 20px;margin:20px 0 0;font-size:15px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.gear{width:100%;height:auto;display:block;overflow:visible;cursor:grab}
+.gear .g{fill:var(--card);stroke:var(--ink);stroke-width:1.6;fill-rule:evenodd}
+.gear .g2{fill:var(--acc);fill-rule:evenodd;filter:drop-shadow(0 0 16px var(--glow))}
+.gear .cl{stroke:var(--mute);stroke-width:1;stroke-dasharray:14 4 2 4;fill:none}
+.gear .pc{stroke:var(--accInk);stroke-width:1;stroke-dasharray:3 5;fill:none;opacity:.75}
+.gear .dim{stroke:var(--ink);stroke-width:1.2;fill:none}
+.gear .ah{fill:var(--ink)}
+.gear text{fill:var(--ink);font:500 17px "Geist Mono",ui-monospace,monospace}
+.gear .sm{fill:var(--mute);font-size:13px}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.gear{max-width:540px;margin:0 auto}}
+</style>
+<header class="hero" id="top"><div class="w">
+  <div class="rv">
+    <h1>Younes El Matar, CPI</h1>
+    <p class="t">Génie industriel · amélioration continue · gestion de projets manufacturiers</p>
+    <p class="p">De l'atelier d'assemblage jusqu'au comité exécutif : je pilote des projets de réduction des coûts avec des équipes multidisciplinaires et je livre des résultats chiffrés.</p>
+    <div class="ct"><span>+1 (514) 557-8708</span><span>youneselmatar@gmail.com</span><span>Permis de conduire</span></div>
+    <div class="cta">
+      <button class="btn p" type="button" data-copy>Copier mon courriel</button>
+      <a class="btn" href="#atelier">Essayer l'atelier</a>
+      <a class="btn" id="pdf" href="CV-Younes-El-Matar.pdf" target="_blank" rel="noopener" hidden>CV en PDF</a>
     </div>
   </div>
-  <div class="read">
-    <div class="big"><span style="white-space:nowrap">720 k$ US</span><small>d'économies réalisées chez ABB en 2025 et 2026</small></div>
-    <div id="rd" aria-live="polite"></div>
-  </div>
-  <div class="scale" id="sc" role="group" aria-label="Parcours, de 2021 à 2027"><div class="rule"></div></div>
-  <p class="hint">Cliquez sur une étape du parcours, ou utilisez les flèches gauche et droite.</p>
+  <svg class="gear rv" id="gsvg" viewBox="20 60 440 360" role="img" aria-labelledby="gt">
+    <title id="gt">Dessin technique de deux engrenages ; la cote du grand engrenage indique 720 k$ US d'économies réalisées chez ABB en 2025 et 2026</title>
+    <line class="cl" x1="36" y1="210" x2="452" y2="210"/>
+    <line class="cl" x1="180" y1="74" x2="180" y2="342"/>
+    <line class="cl" x1="348" y1="124" x2="348" y2="296"/>
+    <circle class="pc" cx="180" cy="210" r="108"/>
+    <circle class="pc" cx="348" cy="210" r="60"/>
+    <path id="gA" class="g" d="M272.6 200.9L299.9 204.6A120.0 120.0 0 0 1 299.9 215.4L272.6 219.1A93.0 93.0 0 0 1 270.1 233.1L270.1 233.1L294.5 245.9A120.0 120.0 0 0 1 290.8 256.1L263.9 250.2A93.0 93.0 0 0 1 256.7 262.5L256.7 262.5L275.3 282.9A120.0 120.0 0 0 1 268.3 291.2L245.1 276.4A93.0 93.0 0 0 1 234.1 285.6L234.1 285.6L244.7 311.1A120.0 120.0 0 0 1 235.2 316.5L218.4 294.7A93.0 93.0 0 0 1 205.0 299.6L205.0 299.6L206.2 327.1A120.0 120.0 0 0 1 195.5 329.0L187.1 302.7A93.0 93.0 0 0 1 172.9 302.7L172.9 302.7L164.5 329.0A120.0 120.0 0 0 1 153.8 327.1L155.0 299.6A93.0 93.0 0 0 1 141.6 294.7L141.6 294.7L124.8 316.5A120.0 120.0 0 0 1 115.3 311.1L125.9 285.6A93.0 93.0 0 0 1 114.9 276.4L114.9 276.4L91.7 291.2A120.0 120.0 0 0 1 84.7 282.9L103.3 262.5A93.0 93.0 0 0 1 96.1 250.2L96.1 250.2L69.2 256.1A120.0 120.0 0 0 1 65.5 245.9L89.9 233.1A93.0 93.0 0 0 1 87.4 219.1L87.4 219.1L60.1 215.4A120.0 120.0 0 0 1 60.1 204.6L87.4 200.9A93.0 93.0 0 0 1 89.9 186.9L89.9 186.9L65.5 174.1A120.0 120.0 0 0 1 69.2 163.9L96.1 169.8A93.0 93.0 0 0 1 103.3 157.5L103.3 157.5L84.7 137.1A120.0 120.0 0 0 1 91.7 128.8L114.9 143.6A93.0 93.0 0 0 1 125.9 134.4L125.9 134.4L115.3 108.9A120.0 120.0 0 0 1 124.8 103.5L141.6 125.3A93.0 93.0 0 0 1 155.0 120.4L155.0 120.4L153.8 92.9A120.0 120.0 0 0 1 164.5 91.0L172.9 117.3A93.0 93.0 0 0 1 187.1 117.3L187.1 117.3L195.5 91.0A120.0 120.0 0 0 1 206.2 92.9L205.0 120.4A93.0 93.0 0 0 1 218.4 125.3L218.4 125.3L235.2 103.5A120.0 120.0 0 0 1 244.7 108.9L234.1 134.4A93.0 93.0 0 0 1 245.1 143.6L245.1 143.6L268.3 128.8A120.0 120.0 0 0 1 275.3 137.1L256.7 157.5A93.0 93.0 0 0 1 263.9 169.8L263.9 169.8L290.8 163.9A120.0 120.0 0 0 1 294.5 174.1L270.1 186.9A93.0 93.0 0 0 1 272.6 200.9ZM160.0 210.0a20.0 20.0 0 1 0 40.0 0a20.0 20.0 0 1 0 -40.0 0ZM215.0 240.0a17.0 17.0 0 1 0 34.0 0a17.0 17.0 0 1 0 -34.0 0ZM163.0 270.0a17.0 17.0 0 1 0 34.0 0a17.0 17.0 0 1 0 -34.0 0ZM111.0 240.0a17.0 17.0 0 1 0 34.0 0a17.0 17.0 0 1 0 -34.0 0ZM111.0 180.0a17.0 17.0 0 1 0 34.0 0a17.0 17.0 0 1 0 -34.0 0ZM163.0 150.0a17.0 17.0 0 1 0 34.0 0a17.0 17.0 0 1 0 -34.0 0ZM215.0 180.0a17.0 17.0 0 1 0 34.0 0a17.0 17.0 0 1 0 -34.0 0Z"/>
+    <path id="gB" class="g2" d="M392.3 202.1L419.8 204.1A72.0 72.0 0 0 1 419.8 215.9L392.3 217.9A45.0 45.0 0 0 1 388.5 229.7L388.5 229.7L409.5 247.4A72.0 72.0 0 0 1 402.6 256.9L379.2 242.4A45.0 45.0 0 0 1 369.2 249.7L369.2 249.7L375.8 276.4A72.0 72.0 0 0 1 364.6 280.1L354.2 254.6A45.0 45.0 0 0 1 341.8 254.6L341.8 254.6L331.4 280.1A72.0 72.0 0 0 1 320.2 276.4L326.8 249.7A45.0 45.0 0 0 1 316.8 242.4L316.8 242.4L293.4 256.9A72.0 72.0 0 0 1 286.5 247.4L307.5 229.7A45.0 45.0 0 0 1 303.7 217.9L303.7 217.9L276.2 215.9A72.0 72.0 0 0 1 276.2 204.1L303.7 202.1A45.0 45.0 0 0 1 307.5 190.3L307.5 190.3L286.5 172.6A72.0 72.0 0 0 1 293.4 163.1L316.8 177.6A45.0 45.0 0 0 1 326.8 170.3L326.8 170.3L320.2 143.6A72.0 72.0 0 0 1 331.4 139.9L341.8 165.4A45.0 45.0 0 0 1 354.2 165.4L354.2 165.4L364.6 139.9A72.0 72.0 0 0 1 375.8 143.6L369.2 170.3A45.0 45.0 0 0 1 379.2 177.6L379.2 177.6L402.6 163.1A72.0 72.0 0 0 1 409.5 172.6L388.5 190.3A45.0 45.0 0 0 1 392.3 202.1ZM335.0 210.0a13.0 13.0 0 1 0 26.0 0a13.0 13.0 0 1 0 -26.0 0Z" transform="rotate(18 348 210)"/>
+    <path class="dim" d="M60 336v44M300 336v44M60 372h240"/>
+    <path class="ah" d="M60 372l13-4.5v9zM300 372l-13-4.5v9z"/>
+    <text x="180" y="362" text-anchor="middle">Ø 720 k$ US</text>
+    <text class="sm" x="180" y="400" text-anchor="middle">économies réalisées chez ABB, 2025–2026</text>
+    <text class="sm" x="60" y="94">z = 18</text>
+    <text class="sm" x="348" y="116" text-anchor="middle">z = 10 · i = 1,8</text>
+  </svg>
 </div></header>
 
 <style>
-.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
-.kpi div{background:var(--card);padding:22px 20px}
-.kpi b{display:block;font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1}
-.kpi span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
-.kpi div:first-child b{color:var(--accInk)}
-@media(max-width:760px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.prof{font-size:18px;max-width:68ch;margin:0 0 28px}
+.rd{min-height:150px;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:24px 26px;box-shadow:0 30px 70px -44px var(--glow);max-width:760px}
+.rd .when{color:var(--accInk);font-weight:600;font-size:14px}
+.rd h3{font-size:24px;margin:6px 0 8px}
+.rd p{margin:0;max-width:62ch}
+.rd.fx{animation:fx .45s ease both}
+@keyframes fx{from{opacity:.2;transform:translateY(8px)}}
+.scale{position:relative;margin-top:36px;height:104px}
+.rule{position:absolute;left:0;right:0;top:44px;height:2px;background:var(--line)}
+.fill{position:absolute;left:0;top:44px;height:2px;background:linear-gradient(90deg,var(--ink),var(--acc));box-shadow:0 0 12px var(--glow)}
+.now{position:absolute;top:36px;width:2px;height:18px;background:var(--acc)}
+.nl{position:absolute;top:80px;transform:translateX(-50%);font-size:13px;color:var(--accInk);font-weight:600;white-space:nowrap}
+.tick{position:absolute;top:38px;width:1px;height:14px;background:var(--mute)}
+.yr{position:absolute;top:58px;font-size:13px;color:var(--mute);transform:translateX(-50%)}
+.mk{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;min-width:44px}
+.mk b{font-size:13px;font-weight:500;white-space:nowrap;color:var(--mute);transition:color .2s}
+.mk i{width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);margin-top:2px;transition:transform .25s,background .25s,box-shadow .25s}
+.mk:hover i{transform:scale(1.25);box-shadow:0 0 0 6px rgba(255,79,0,.15)}
+.mk[aria-pressed=true] b{color:var(--ink);font-weight:600}
+.mk[aria-pressed=true] i{background:var(--acc);border-color:var(--acc);transform:scale(1.4);box-shadow:0 0 18px var(--glow)}
+.mk.f i{border-style:dashed}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+@media(max-width:760px){.mk b{display:none}.mk[aria-pressed=true] b{display:block}}
 </style>
-<section><div class="w">
-  <h2>Profil</h2>
-  <p class="prof">CPI en génie industriel (Polytechnique Montréal) avec une expérience terrain en usine, de l'atelier d'assemblage jusqu'au comité exécutif. Je pilote des portefeuilles de réduction des coûts avec des équipes multidisciplinaires et je livre des résultats chiffrés.</p>
-  <div class="kpi">
-    <div><b>720 k$ US</b><span>économies réalisées chez ABB (300 k$ en 2025, 420 k$ en 2026)</span></div>
-    <div><b>+15 %</b><span>productivité d'un poste d'assemblage chez Bombardier</span></div>
-    <div><b>358</b><span>demandes de changement suivies dans mes tableaux de bord</span></div>
-    <div><b>3</b><span>portefeuilles pilotés : CIP, VE, BCP</span></div>
+<section id="parcours"><div class="w">
+  <h2 class="rv">Parcours</h2>
+  <p class="lead rv">Cliquez sur une étape de l'échelle, ou utilisez les flèches gauche et droite du clavier.</p>
+  <div class="rd rv" id="rd" aria-live="polite">
+    <div class="when">2024 – aujourd'hui</div>
+    <h3>Spécialiste en ingénierie manufacturière, ABB</h3>
+    <p>Pilotage des portefeuilles CIP, VE et BCP et du processus de demandes de changement. 300 k$ US d'économies en 2025, 420 k$ US en 2026.</p>
+  </div>
+  <div class="scale" id="sc" role="group" aria-label="Parcours, de 2021 à 2027"></div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.cards{grid-template-columns:minmax(0,1fr)}.cd .f{min-height:190px}}
+.fl{display:grid;animation:fl 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes fl{50%{transform:translateY(-7px)}}
+.cd{display:block;width:100%;height:100%;padding:0;border:0;background:none;text-align:start;perspective:1200px;border-radius:20px;transform:perspective(900px) translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.cd:hover,.cd:focus-visible{--ty:-12px}
+.cd .in{display:grid;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+.cd[aria-pressed=true] .in{transform:rotateY(180deg)}
+.cd .f{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:232px;padding:26px;border-radius:20px;border:1px solid var(--line);background:var(--card);transition:box-shadow .4s,border-color .4s}
+.cd:hover .f,.cd:focus-visible .f{border-color:rgba(255,79,0,.55);box-shadow:0 28px 70px -24px var(--glow),0 0 0 1px rgba(255,79,0,.22),0 0 44px -14px rgba(255,79,0,.5)}
+.cd .fr::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,79,0,.2),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.cd:hover .fr::before{opacity:1}
+.cd .bk{transform:rotateY(180deg);background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cd .n{display:block;font-size:clamp(42px,5vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.cd .n.a{color:var(--accInk)}
+.cd .l{display:block;margin-top:12px;color:var(--mute);font-size:16px;max-width:30ch}
+.cd .k{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:20px;font-size:13px;color:var(--mute)}
+.cd .bk .k{color:inherit;opacity:.65}
+.cd .h{display:block;font-size:19px;font-weight:600;margin-bottom:10px}
+.cd .bk .t{display:block;font-size:15px;line-height:1.5;margin-bottom:8px}
+.cd .bk .ac{color:var(--bkAcc);font-weight:600}
+.mb{display:grid;gap:7px;margin:2px 0 12px}
+.mb .r{display:grid;grid-template-columns:5.6em minmax(0,1fr) 5.4em;gap:8px;align-items:center;font-size:14px}
+.mb .tr{display:block;height:8px;border-radius:4px;background:color-mix(in srgb,currentColor 18%,transparent)}
+.mb .fi{display:block;height:100%;border-radius:4px;background:var(--acc)}
+.mb b{text-align:end;white-space:nowrap}
+.ico{width:14px;height:14px;flex:none}
+</style>
+<section id="realisations"><div class="w">
+  <h2 class="rv">Réalisations</h2>
+  <p class="lead rv">Survolez une carte pour l'éclairer, cliquez dessus pour la retourner et voir le détail.</p>
+  <div class="cards rv">
+    <div class="fl" style="--d:0s"><button class="cd" type="button" aria-pressed="false"><span class="in">
+      <span class="f fr"><span class="n a" data-n="720" data-suf=" k$ US">720 k$ US</span><span class="l">d'économies réalisées chez ABB en deux ans</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
+      <span class="f bk"><span class="h">Économies chez ABB</span>
+        <span class="mb"><span class="r"><span>2025</span><span class="tr"><span class="fi" style="width:71.4%"></span></span><b>300 k$ US</b></span><span class="r"><span>2026</span><span class="tr"><span class="fi" style="width:100%"></span></span><b>420 k$ US</b></span></span>
+        <span class="t"><span class="ac">+40 % en un an</span>, sur les portefeuilles CIP, VE et BCP : idéation, analyse de rentabilité, puis suivi des dépenses jusqu'à l'atteinte des économies.</span>
+        <span class="k">Cliquez pour revenir</span></span>
+    </span></button></div>
+
+    <div class="fl" style="--d:-1.2s"><button class="cd" type="button" aria-pressed="false"><span class="in">
+      <span class="f fr"><span class="n" data-n="15" data-pre="+" data-suf=" %">+15 %</span><span class="l">de productivité sur un poste d'assemblage chez Bombardier</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
+      <span class="f bk"><span class="h">Bombardier · 2023–2024</span>
+        <span class="t"><span class="ac">5S :</span> rangements et outillages du poste standardisés.</span>
+        <span class="t"><span class="ac">Balancement :</span> poste rééquilibré et séquence d'assemblage révisée au complet.</span>
+        <span class="t"><span class="ac">Mesure :</span> études de temps détaillées, ateliers Kaizen.</span>
+        <span class="k">Cliquez pour revenir</span></span>
+    </span></button></div>
+
+    <div class="fl" style="--d:-2.4s"><button class="cd" type="button" aria-pressed="false"><span class="in">
+      <span class="f fr"><span class="n" data-n="358">358</span><span class="l">demandes de changement suivies dans mes tableaux de bord</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
+      <span class="f bk"><span class="h">Processus de changements</span>
+        <span class="mb"><span class="r"><span>PCN</span><span class="tr"><span class="fi" style="width:100%"></span></span><b>207</b></span><span class="r"><span>Réactivation</span><span class="tr"><span class="fi" style="width:50.7%"></span></span><b>105</b></span><span class="r"><span>ECR</span><span class="tr"><span class="fi" style="width:22.2%"></span></span><b>46</b></span></span>
+        <span class="t">Revue, analyse, approbation et implantation avec une équipe multidisciplinaire. Suivi des statuts, priorités et délais d'exécution.</span>
+        <span class="k">Cliquez pour revenir</span></span>
+    </span></button></div>
+
+    <div class="fl" style="--d:-3.6s"><button class="cd" type="button" aria-pressed="false"><span class="in">
+      <span class="f fr"><span class="n" data-n="13">13</span><span class="l">personnes dans l'équipe manufacturière que je soutiens</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
+      <span class="f bk"><span class="h">Soutien à la production</span>
+        <span class="t">Résolution des obstacles quotidiens : problèmes de procédés, erreurs de nomenclature (BOM).</span>
+        <span class="t">Participation aux réunions de gestion visuelle des autres départements.</span>
+        <span class="k">Cliquez pour revenir</span></span>
+    </span></button></div>
+
+    <div class="fl" style="--d:-4.8s"><button class="cd" type="button" aria-pressed="false"><span class="in">
+      <span class="f fr"><span class="n" data-n="12">12</span><span class="l">présentations par an au comité exécutif</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
+      <span class="f bk"><span class="h">Reddition de comptes</span>
+        <span class="t">Chaque mois, une synthèse des trois portefeuilles pour la direction : avancement, budget, économies et risques sur la livraison.</span>
+        <span class="t">Analyses de rentabilité et études de faisabilité préparées pour chaque projet.</span>
+        <span class="k">Cliquez pour revenir</span></span>
+    </span></button></div>
+
+    <div class="fl" style="--d:-6s"><button class="cd" type="button" aria-pressed="false"><span class="in">
+      <span class="f fr"><span class="n">2027</span><span class="l">examen professionnel de l'Ordre des ingénieurs du Québec</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
+      <span class="f bk"><span class="h">Formation</span>
+        <span class="t"><span class="ac">Baccalauréat en génie industriel</span>, Polytechnique Montréal, 2021–2025.</span>
+        <span class="t"><span class="ac">CPI</span> à l'Ordre des ingénieurs du Québec, examen professionnel prévu en 2027.</span>
+        <span class="k">Cliquez pour revenir</span></span>
+    </span></button></div>
   </div>
 </div></section>
 
 <style>
-.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px 48px;margin-bottom:44px}
+.abb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px 48px;margin-bottom:48px}
+.abb h3,.job h3{font-size:28px;letter-spacing:-.02em}
+.meta{color:var(--mute);font-size:15px;margin-top:8px}
+.abb ul{margin:20px 0 0;padding-left:20px}.abb li{margin-bottom:9px}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pcards .cd .f{min-height:250px;padding:22px}
+.pcards .n{font-size:40px}
+@media(max-width:960px){.abb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.pcards{grid-template-columns:minmax(0,1fr)}}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.job{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:26px;transition:transform .35s,box-shadow .35s,border-color .35s}
+.job:hover{transform:translateY(-8px);border-color:rgba(255,79,0,.55);box-shadow:0 28px 70px -26px var(--glow)}
 .job h3{font-size:24px}
-.job .meta{color:var(--mute);font-size:15px;margin-top:6px}
-.job ul{margin:0;padding-left:20px}
-.job li{margin-bottom:8px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.tabs button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;border-radius:999px;font-weight:500}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-.pane{background:var(--card);border:1px solid var(--line);padding:22px 24px;margin-bottom:22px}
-.pane h4{margin:0 0 6px;font-size:19px}
-.pane p{margin:0 0 10px;max-width:70ch}
-.pane .tag{color:var(--accInk);font-weight:600;font-size:14px}
-.bars{display:grid;gap:10px;margin-top:6px}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:15px}
-.bar div{height:22px;background:var(--line)}
-.bar div i{display:block;height:100%;background:var(--ink)}
-.bar.hi div i{background:var(--acc)}
-.bar b{text-align:right;font-weight:600;white-space:nowrap}
-@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:3.5em minmax(0,1fr) 6em}}
+.job ul{margin:16px 0 0;padding-left:20px}.job li{margin-bottom:7px}
+@media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="experience"><div class="w">
-  <h2>Expérience</h2>
-
-  <div class="job">
-    <div>
+  <h2 class="rv">Expérience</h2>
+  <p class="lead rv">Chez ABB, je pilote trois portefeuilles avec la même équipe multidisciplinaire : génie mécanique et électronique, qualité, codes et normes, gestion de produit et approvisionnement stratégique.</p>
+  <div class="abb">
+    <div class="rv">
       <h3>ABB</h3>
-      <div class="meta">Spécialiste en ingénierie manufacturière et chef de projets<br>Division Éclairage d'urgence · 2024 – aujourd'hui</div>
+      <div class="meta">Spécialiste en ingénierie manufacturière et chef de projets · Division Éclairage d'urgence · 2024 – aujourd'hui</div>
+      <ul>
+        <li>Séances d'idéation interdépartementales pour bâtir la feuille de route annuelle.</li>
+        <li>Analyses de rentabilité, études de faisabilité, budget et suivi des dépenses de chaque projet.</li>
+        <li>Présentation mensuelle des portefeuilles au comité exécutif.</li>
+        <li>Gestion du processus de demandes de changement et conception de ses tableaux de bord.</li>
+        <li>Soutien quotidien à la production et à l'équipe manufacturière de 13 personnes.</li>
+      </ul>
     </div>
-    <div>
-      <div class="tabs" role="tablist" aria-label="Portefeuilles et responsabilités chez ABB" id="tb"></div>
-      <div class="pane" role="tabpanel" id="pn" aria-live="polite"></div>
-      <h4 style="margin:0 0 10px;font-size:17px">Économies réalisées par année</h4>
-      <div class="bars">
-        <div class="bar"><span>2025</span><div><i style="width:71.4%"></i></div><b>300 k$ US</b></div>
-        <div class="bar hi"><span>2026</span><div><i style="width:100%"></i></div><b>420 k$ US</b></div>
-      </div>
-      <p style="color:var(--mute);font-size:15px;margin:10px 0 0">+40 % d'une année à l'autre, sur les trois portefeuilles réunis.</p>
+    <div class="pcards rv">
+      <div class="fl" style="--d:-.8s"><button class="cd" type="button" aria-pressed="false"><span class="in">
+        <span class="f fr"><span class="n a">CIP</span><span class="l">Réduction des coûts</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
+        <span class="f bk"><span class="h">Cost improvement process</span><span class="t">Baisser le coût des produits <span class="ac">sans modifier leur conception</span> ni leur architecture : procédés, achats, composants, standards.</span><span class="k">Cliquez pour revenir</span></span>
+      </span></button></div>
+      <div class="fl" style="--d:-2.6s"><button class="cd" type="button" aria-pressed="false"><span class="in">
+        <span class="f fr"><span class="n a">VE</span><span class="l">Ingénierie de la valeur</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
+        <span class="f bk"><span class="h">Value engineering</span><span class="t">Projets de <span class="ac">5 à 15 mois</span>, jusqu'à la reconception complète d'un produit, pour un impact plus fort sur les économies annuelles.</span><span class="k">Cliquez pour revenir</span></span>
+      </span></button></div>
+      <div class="fl" style="--d:-4.4s"><button class="cd" type="button" aria-pressed="false"><span class="in">
+        <span class="f fr"><span class="n a">BCP</span><span class="l">Continuité des affaires</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
+        <span class="f bk"><span class="h">Business continuity plan</span><span class="t">Solutions et conceptions alternatives pour les <span class="ac">composants en fin de vie</span>, afin de garder les produits sur le marché.</span><span class="k">Cliquez pour revenir</span></span>
+      </span></button></div>
     </div>
   </div>
-
-  <div class="job">
-    <div>
+  <div class="jobs">
+    <div class="job rv">
       <h3>Bombardier</h3>
-      <div class="meta">Stagiaire en amélioration continue et gestion de projet<br>2023 – 2024</div>
+      <div class="meta">Stagiaire en amélioration continue et gestion de projet · 2023 – 2024</div>
+      <ul>
+        <li><b>+15 % de productivité</b> sur un poste d'assemblage : 5S, outillages standardisés, balancement et séquence révisée.</li>
+        <li>Études de temps détaillées pour appuyer le balancement des postes.</li>
+        <li>Kaizen et ateliers de résolution de problèmes avec la production.</li>
+      </ul>
     </div>
-    <ul>
-      <li><b>+15 % de productivité</b> sur un poste d'assemblage : standardisation des rangements et des outillages (5S), balancement du poste et révision complète de la séquence d'assemblage.</li>
-      <li>Études de temps détaillées pour appuyer le balancement des postes.</li>
-      <li>Kaizen et ateliers de résolution de problèmes avec les équipes de production.</li>
-    </ul>
-  </div>
-
-  <div class="job" style="margin-bottom:0">
-    <div>
+    <div class="job rv">
       <h3>Canadian Tire</h3>
-      <div class="meta">Superviseur<br>2022 – 2024</div>
+      <div class="meta">Superviseur · 2022 – 2024</div>
+      <ul>
+        <li>Formation et encadrement du personnel.</li>
+        <li>Répartition des tâches, qualité du travail et du service à la clientèle.</li>
+      </ul>
     </div>
-    <ul>
-      <li>Formation et encadrement du personnel, répartition des tâches, qualité du travail et du service à la clientèle.</li>
-    </ul>
   </div>
 </div></section>
 
 <style>
-.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 48px;align-items:start}
-.cr p{margin:0 0 12px;max-width:60ch}
-.cr .bar{grid-template-columns:9.5em minmax(0,1fr) 3em}
-@media(max-width:760px){.cr{grid-template-columns:minmax(0,1fr)}.cr .bar{grid-template-columns:8em minmax(0,1fr) 2.6em}}
+#atelier{background:radial-gradient(circle at 85% 0%,rgba(255,79,0,.14),transparent 38%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px,var(--bg)}
+.atabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.atabs button{min-height:44px;padding:0 20px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-weight:500;transition:background .2s,border-color .2s}
+.atabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.frame{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:0 40px 90px -50px rgba(255,79,0,.55)}
+.hud{display:flex;flex-wrap:wrap;gap:6px 26px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.hud b{color:var(--ink);font-size:19px;margin-right:6px;font-variant-numeric:tabular-nums}
+#qc{display:block;width:100%;height:280px;touch-action:manipulation;cursor:crosshair}
+@media(max-width:520px){#qc{height:240px}}
+.ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;padding:20px;background:rgba(17,18,20,.88);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.ov[hidden]{display:none}
+.ov h3{font-size:clamp(24px,3vw,32px)}
+.ov p{margin:0;max-width:54ch;color:var(--mute)}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(600px,100%)}
+.res div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.res b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.res span{font-size:13px;color:var(--mute)}
+@media(max-width:560px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}.res b{font-size:20px}}
+.leg{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:18px;font-size:14px;color:var(--mute)}
+.leg span{display:flex;align-items:center;gap:8px}
+.leg canvas{width:40px;height:40px}
+.rules{margin:10px 0 0;font-size:14px;color:var(--mute)}
 </style>
-<section id="changements"><div class="w">
-  <h2>358 demandes de changement suivies</h2>
-  <div class="cr">
-    <div>
-      <p>Chez ABB, je gère le processus de demandes de changement avec une équipe multidisciplinaire : revue, analyse, approbation et implantation.</p>
-      <p>J'ai conçu les tableaux de bord qui suivent chaque type de demande : créations et fermetures de la semaine, statuts, priorités, ancienneté et délai d'exécution.</p>
+<section id="atelier" class="band"><div class="w">
+  <h2 class="rv">Atelier</h2>
+  <p class="lead rv">Trois petits outils codés en JavaScript, sans bibliothèque, autour de mon métier : l'inspection qualité, le balancement de ligne et un terminal.</p>
+  <div class="atabs rv" id="atabs" role="tablist" aria-label="Outils de l'atelier">
+    <button role="tab" id="at0" aria-controls="ap0" aria-selected="true">Contrôle qualité</button>
+    <button role="tab" id="at1" aria-controls="ap1" aria-selected="false" tabindex="-1">Balancement de ligne</button>
+    <button role="tab" id="at2" aria-controls="ap2" aria-selected="false" tabindex="-1">Terminal</button>
+  </div>
+
+  <div class="apan" id="ap0" role="tabpanel" aria-labelledby="at0">
+    <div class="frame">
+      <div class="hud" aria-live="off"><span><b id="qs">0</b>points</span><span><b id="qt">45 s</b>restantes</span><span><b id="qd">100 %</b>défauts détectés</span><span><b id="qx">—</b>série</span></div>
+      <canvas id="qc" tabindex="0" aria-label="Convoyeur de contrôle qualité. Cliquez sur une roue défectueuse, ou appuyez sur Espace quand elle passe sous la caméra."></canvas>
+      <div class="ov" id="qov">
+        <h3>Contrôle qualité</h3>
+        <p>Des roues défilent sur le convoyeur. Retirez les roues défectueuses avant l'expédition : cliquez dessus, ou appuyez sur Espace quand elles passent sous la caméra. Vous avez 45 secondes.</p>
+        <button class="btn p" id="qgo" type="button">Commencer le quart</button>
+      </div>
     </div>
-    <div class="bars" id="crb"></div>
+    <div class="leg" id="qleg"></div>
+    <p class="rules">+10 par défaut retiré, avec un bonus de série · −15 par faux rejet · −20 par défaut expédié · +1 par roue conforme expédiée.</p>
+  </div>
+
+<style>
+#lb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:14px}
+.sts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.zone{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;min-height:150px;transition:border-color .2s,box-shadow .2s}
+#lb.picking .zone{border-style:dashed;border-color:rgba(255,79,0,.6)}
+.zone.over{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 18px 40px -20px var(--glow)}
+.zone.ok{border-color:rgba(236,236,238,.35)}
+.zh{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;min-height:40px;padding:0 4px;border:0;background:none;font-weight:600;text-align:start;border-radius:8px}
+.zh span{color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
+.zone.over .zh span{color:var(--accInk)}
+.lbar{position:relative;height:8px;border-radius:4px;background:var(--line);margin:0 4px 4px}
+.lbar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--ink);transition:width .35s}
+.zone.over .lbar i{background:var(--acc)}
+.lbar em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--accInk)}
+.zc{display:flex;flex-direction:column;gap:6px}
+.tk{display:block;width:100%;text-align:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14px;line-height:1.3;transition:transform .15s,border-color .15s,box-shadow .15s}
+.tk:hover{transform:translateY(-2px);border-color:var(--mute)}
+.tk b{color:var(--accInk);margin-right:4px}
+.tk span{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.tk.sel{border-color:var(--acc);box-shadow:0 0 0 2px rgba(255,79,0,.4),0 10px 24px -12px var(--glow)}
+.em{margin:0;color:var(--mute);font-size:14px;padding:4px}
+.met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.met div{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card)}
+.met b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.met span{font-size:13px;color:var(--mute)}
+#lv{min-height:24px;margin:14px 0 0;color:var(--mute);font-size:15px}
+#lv.win{color:var(--accInk);font-weight:600}
+.lact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:780px){#lb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.sts,.met{grid-template-columns:minmax(0,1fr)}}
+.cf{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:40;animation:cf .95s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
+</style>
+  <div class="apan" id="ap1" role="tabpanel" aria-labelledby="at1" hidden>
+    <p class="rules" style="margin:0 0 16px;font-size:15px">Assemblez un fauteuil roulant sur 4 postes avec un temps takt de 50 s. Sélectionnez une tâche, puis le poste où la placer, ou glissez-la. Une tâche ne peut pas être placée avant celles dont elle dépend.</p>
+    <div id="lb"></div>
+    <div class="met" id="lm"></div>
+    <p id="lv" aria-live="polite"></p>
+    <div class="lact">
+      <button class="btn p" id="lsolve" type="button">Laisser l'algorithme résoudre</button>
+      <button class="btn" id="lreset" type="button">Recommencer</button>
+    </div>
+  </div>
+
+<style>
+.term{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0b0c0d;font:14px/1.6 "Geist Mono",ui-monospace,monospace;box-shadow:0 40px 90px -50px rgba(255,79,0,.55)}
+.term .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--mute);font-size:13px}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.term .bar i:first-child{background:var(--acc)}
+.term .bar span{margin-inline-start:10px}
+#tout{height:280px;overflow-y:auto;padding:14px 18px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d6d7da}
+#tout .cmd{color:var(--accInk)}#tout .err{color:#ff9a6b}
+#tform{display:flex;align-items:center;gap:8px;padding:8px 18px 12px;border-top:1px solid var(--line)}
+#tform label{color:var(--accInk);white-space:nowrap}
+#tin{flex:1;width:100%;background:none;border:0;color:var(--ink);font:16px "Geist Mono",ui-monospace,monospace;min-height:42px;outline:none;caret-color:var(--acc)}
+#tform:focus-within{box-shadow:inset 0 0 0 1px rgba(255,79,0,.55)}
+.sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sug button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:14px "Geist Mono",ui-monospace,monospace;transition:border-color .2s,transform .2s}
+.sug button:hover{border-color:var(--acc);transform:translateY(-2px)}
+@media(max-width:520px){#tform label{display:none}}
+</style>
+  <div class="apan" id="ap2" role="tabpanel" aria-labelledby="at2" hidden>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i><span>visiteur@cv-younes</span></div>
+      <div id="tout" aria-live="polite"></div>
+      <form id="tform" autocomplete="off"><label for="tin">visiteur@cv:~$</label><input id="tin" type="text" spellcheck="false" autocapitalize="off" placeholder="tapez aide"></form>
+    </div>
+    <div class="sug" id="tsug"><button type="button">aide</button><button type="button">economies</button><button type="button">experience</button><button type="button">competences</button><button type="button">sudo embaucher</button></div>
   </div>
 </div></section>
 
 <style>
-.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.flt button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);border-radius:999px}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.flt button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--card);border-radius:999px;transition:border-color .2s}
+.flt button:hover{border-color:var(--mute)}
 .flt button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff;font-weight:600}
-.sk{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.sk li{padding:8px 14px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.sk{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.sk li{padding:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:15px;transition:transform .25s,border-color .25s,box-shadow .25s;animation:pop .4s ease both;animation-delay:calc(var(--i)*18ms)}
+.sk li:hover{transform:translateY(-4px);border-color:rgba(255,79,0,.6);box-shadow:0 14px 30px -14px var(--glow)}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
 </style>
 <section id="competences"><div class="w">
-  <h2>Compétences</h2>
-  <div class="flt" id="fl" role="group" aria-label="Filtrer les compétences"></div>
+  <h2 class="rv">Compétences</h2>
+  <p class="lead rv">Filtrez par domaine.</p>
+  <div class="flt rv" id="fl" role="group" aria-label="Filtrer les compétences"></div>
   <ul class="sk" id="sk"></ul>
 </div></section>
 
 <style>
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
-.two h3{font-size:20px;margin-bottom:10px}
-.two p{margin:0 0 8px}
-.two .m{color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.two .job p{margin:6px 0 0}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--ink);color:var(--bg);padding:40px 0}
-footer a{color:var(--acc)}
-footer .ct{font-size:16px;margin-top:12px}
 </style>
-<section><div class="w two">
-  <div>
-    <h2>Formation</h2>
-    <h3>Baccalauréat en génie industriel</h3>
-    <p class="m">Polytechnique Montréal · 2021 – 2025</p>
-    <h3 style="margin-top:20px">Candidat à la profession d'ingénieur (CPI)</h3>
-    <p class="m">Ordre des ingénieurs du Québec · examen professionnel prévu en 2027</p>
-  </div>
-  <div>
-    <h2>Projet et langues</h2>
-    <h3>Centre de distribution alimentaire (2023)</h3>
-    <p>Plan d'aménagement et flux du bâtiment dans AutoCAD, modèle 3D des postes de travail (SketchUp, CATIA), planification Gantt et stage-gate.</p>
-    <h3 style="margin-top:20px">Langues</h3>
-    <p>Français et anglais, maîtrisés à l'écrit et à l'oral.</p>
+<section id="formation" style="padding-top:0"><div class="w">
+  <h2 class="rv">Formation et langues</h2>
+  <div class="two">
+    <div class="job rv">
+      <h3>Baccalauréat en génie industriel</h3>
+      <div class="meta">Polytechnique Montréal · 2021 – 2025</div>
+      <p>Candidat à la profession d'ingénieur (CPI), Ordre des ingénieurs du Québec. Examen professionnel prévu en 2027.</p>
+      <p class="meta">Projet : centre de distribution alimentaire (2023), plan d'aménagement et flux dans AutoCAD, modèle 3D dans SketchUp et CATIA.</p>
+    </div>
+    <div class="job rv">
+      <h3>Français et anglais</h3>
+      <div class="meta">Maîtrisés à l'écrit et à l'oral</div>
+      <p>Permis de conduire valide.</p>
+    </div>
   </div>
 </div></section>
 
-<footer><div class="w">
-  <h2 style="margin:0">Discutons de votre prochain projet d'amélioration continue</h2>
-  <div class="ct"><span>+1 (514) 557-8708</span><a href="mailto:youneselmatar@gmail.com">youneselmatar@gmail.com</a></div>
+<style>
+footer{padding:80px 0 64px;background:radial-gradient(circle at 15% 100%,rgba(255,79,0,.2),transparent 45%),var(--bg)}
+footer h2{max-width:20ch}
+footer .ct{font-size:17px;color:var(--ink);margin-top:20px}
+footer .small{margin:40px 0 0;font-size:13px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;z-index:50;transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 14px 34px -10px var(--glow);max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<footer id="contact" class="band"><div class="w">
+  <h2 class="rv">Parlons de votre prochain projet d'amélioration continue</h2>
+  <div class="ct rv"><span>+1 (514) 557-8708</span><span>youneselmatar@gmail.com</span></div>
+  <div class="cta rv"><button class="btn p" type="button" data-copy>Copier mon courriel</button><a class="btn" href="mailto:youneselmatar@gmail.com">Écrire un courriel</a></div>
+  <p class="small">Younes El Matar · Génie industriel · Montréal et environs</p>
 </div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* Toast et copie du courriel */
+const MAIL='youneselmatar@gmail.com',toastEl=$('toast');let toastT=0;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2800)};
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MAIL);toast('Courriel copié : '+MAIL)}catch(e){toast('Mon courriel : '+MAIL)}}));
+fetch('CV-Younes-El-Matar.pdf',{method:'HEAD'}).then(r=>{if(r.ok)$('pdf').hidden=false}).catch(()=>{});
+
+/* Barre de progression, navigation, engrenages */
+const pg=$('pg');let gy=0;
+const onScroll=()=>{const d=document.documentElement,m=d.scrollHeight-d.clientHeight;gy=d.scrollTop;pg.style.transform=`scaleX(${m>0?gy/m:0})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const navA=[...document.querySelectorAll('nav .scroll a')];
+const secObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
+navA.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)secObs.observe(s)});
+const gA=$('gA'),gB=$('gB'),gsvg=$('gsvg');
+let ga=0,gv=6,gtv=6,glast=0,gOn=true;
+const gearLoop=ts=>{const dt=glast?Math.min(.05,(ts-glast)/1000):0;glast=ts;gv+=(gtv-gv)*.06;ga+=dt*gv;if(gOn){const a=ga+gy*.12;gA.setAttribute('transform',`rotate(${a.toFixed(2)} 180 210)`);gB.setAttribute('transform',`rotate(${(18-a*1.8).toFixed(2)} 348 210)`)}requestAnimationFrame(gearLoop)};
+if(!RM){const heroObs=new IntersectionObserver(es=>{gOn=es[0].isIntersecting});heroObs.observe($('top'));gsvg.addEventListener('pointerenter',()=>gtv=60);gsvg.addEventListener('pointerleave',()=>gtv=6);requestAnimationFrame(gearLoop)}
+
+/* Apparitions et compteurs */
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{rootMargin:'0px 0px 12% 0px'});
+if(!RM)document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+const cuObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cuObs.unobserve(e.target);const el=e.target,to=+el.dataset.n,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1300),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=pre+v+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+if(!RM)document.querySelectorAll('[data-n]').forEach(el=>cuObs.observe(el));
+
+/* Cartes flottantes : lumière, inclinaison, retournement */
+document.querySelectorAll('.cd').forEach(c=>{
+  c.addEventListener('click',()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true'));
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');if(!RM&&e.pointerType==='mouse'){c.style.setProperty('--rx',((.5-y/r.height)*7).toFixed(2)+'deg');c.style.setProperty('--ry',((x/r.width-.5)*9).toFixed(2)+'deg')}});
+  c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+});
+
+/* Parcours */
 const steps=[
  {y:2021.7,l:'Polytechnique',w:'2021',t:'Arrivée à Polytechnique Montréal',p:"Début du baccalauréat en génie industriel : gestion de projet, simulation (Arena, AnyLogic), conception (CATIA, SolidWorks, AutoCAD)."},
  {y:2022.5,l:'Canadian Tire',w:'2022 – 2024',t:'Superviseur, Canadian Tire',p:"Premières responsabilités de gestion : former le personnel, répartir les tâches et garantir la qualité du service."},
  {y:2023.4,l:'Bombardier',w:'2023 – 2024',t:'Stagiaire en amélioration continue, Bombardier',p:"+15 % de productivité sur un poste d'assemblage grâce au 5S, à la standardisation des outillages et au balancement de la séquence."},
- {y:2024.5,l:'ABB',w:'2024 – aujourd\'hui',t:'Spécialiste en ingénierie manufacturière, ABB',p:"Pilotage des portefeuilles CIP, VE et BCP et du processus de demandes de changement. 300 k$ US d'économies en 2025, 420 k$ US en 2026."},
+ {y:2024.5,l:'ABB',w:"2024 – aujourd'hui",t:'Spécialiste en ingénierie manufacturière, ABB',p:"Pilotage des portefeuilles CIP, VE et BCP et du processus de demandes de changement. 300 k$ US d'économies en 2025, 420 k$ US en 2026."},
  {y:2025.8,l:'Diplôme',w:'2025',t:'Baccalauréat en génie industriel',p:"Diplôme de Polytechnique Montréal, puis inscription à l'Ordre des ingénieurs du Québec comme CPI."},
- {y:2027.2,l:'Examen OIQ',w:'2027',t:'Examen professionnel de l\'OIQ',p:"Étape prévue en 2027 pour obtenir le titre d'ingénieur.",f:1}
-];
-const y0=2021,y1=2027.6,pos=y=>((y-y0)/(y1-y0)*100);
-const sc=document.getElementById('sc'),rd=document.getElementById('rd');
-let h='';
-for(let y=2021;y<=2027;y++)h+=`<div class="tick" style="left:${pos(y)}%"></div><div class="yr" style="left:${pos(y)}%">${y}</div>`;
-h+=steps.map((s,i)=>`<button class="mk${s.f?' f':''}" style="left:${pos(s.y)}%" data-i="${i}" aria-pressed="false" aria-label="${s.t}"><b>${s.l}</b><i></i></button>`).join('');
-sc.insertAdjacentHTML('beforeend',h);
-const mks=[...sc.querySelectorAll('.mk')];
-let cur=3;
-const show=i=>{cur=i;mks.forEach((m,j)=>m.setAttribute('aria-pressed',j===i));const s=steps[i];rd.innerHTML=`<div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.p}</p>`};
-mks.forEach((m,i)=>m.addEventListener('click',()=>show(i)));
-sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=Math.max(0,Math.min(steps.length-1,cur+(e.key==='ArrowRight'?1:-1)));show(n);mks[n].focus()}});
+ {y:2027.2,l:'Examen OIQ',w:'2027',t:"Examen professionnel de l'OIQ",p:"Étape prévue en 2027 pour obtenir le titre d'ingénieur.",f:1}];
+const Y0=2021,Y1=2027.6,pos=y=>(y-Y0)/(Y1-Y0)*100,NOW=2026.96;
+const sc=$('sc'),rd=$('rd');
+let sh=`<div class="rule"></div><div class="fill" style="width:${pos(NOW)}%"></div><div class="now" style="left:${pos(NOW)}%"></div><div class="nl" style="left:${pos(NOW)}%">Aujourd'hui</div>`;
+for(let y=2021;y<=2027;y++)sh+=`<div class="tick" style="left:${pos(y)}%"></div><div class="yr" style="left:${pos(y)}%">${y}</div>`;
+sh+=steps.map((s,i)=>`<button class="mk${s.f?' f':''}" style="left:${pos(s.y)}%" aria-pressed="false" aria-label="${s.t}"><b>${s.l}</b><i></i></button>`).join('');
+sc.innerHTML=sh;
+const mks=[...sc.querySelectorAll('.mk')];let cur=3;
+const show=(i,anim)=>{cur=i;mks.forEach((m,j)=>m.setAttribute('aria-pressed',j===i));const s=steps[i];rd.innerHTML=`<div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.p}</p>`;if(anim){rd.classList.remove('fx');void rd.offsetWidth;rd.classList.add('fx')}};
+mks.forEach((m,i)=>m.addEventListener('click',()=>show(i,1)));
+sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=Math.max(0,Math.min(steps.length-1,cur+(e.key==='ArrowRight'?1:-1)));show(n,1);mks[n].focus()}});
 show(3);
 
-const tabs=[
- {k:'CIP',n:'Réduction des coûts (CIP)',p:"Trouver et implanter des baisses de coût des produits sans modifier leur conception ni leur architecture, avec une équipe de génie mécanique et électronique, qualité, codes et normes, gestion de produit et approvisionnement stratégique."},
- {k:'VE',n:'Ingénierie de la valeur (VE)',p:"Projets de 5 à 15 mois pouvant aller jusqu'à la reconception complète d'un produit, pour un impact plus fort sur les économies annuelles par projet."},
- {k:'BCP',n:'Continuité des affaires (BCP)',p:"Solutions et conceptions alternatives pour les composants en fin de vie, afin de garder les produits sur le marché."},
- {k:'Gestion',n:'Pilotage et reddition de comptes',p:"Séances d'idéation interdépartementales pour bâtir la feuille de route annuelle, analyses de rentabilité et études de faisabilité, suivi du budget et des dépenses, présentation mensuelle au comité exécutif."},
- {k:'Production',n:'Soutien à la production',p:"Résolution des problèmes quotidiens de procédés et d'erreurs de nomenclature (BOM), soutien à l'équipe manufacturière de 13 personnes et participation aux réunions de gestion visuelle des autres départements."}
-];
-const tb=document.getElementById('tb'),pn=document.getElementById('pn');
-tb.innerHTML=tabs.map((t,i)=>`<button role="tab" id="t${i}" aria-controls="pn" aria-selected="false">${t.k}</button>`).join('');
-const tbs=[...tb.children];
-const tab=i=>{tbs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});pn.setAttribute('aria-labelledby','t'+i);pn.innerHTML=`<h4>${tabs[i].n}</h4><p>${tabs[i].p}</p>`};
-tbs.forEach((b,i)=>b.addEventListener('click',()=>tab(i)));
-tb.addEventListener('keydown',e=>{const i=tbs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:tbs.length-1))%tbs.length;tab(n);tbs[n].focus()}});
-tab(0);
-
-const cr=[['Notifications (PCN)',207],['Réactivations de pièces',105],['Demandes d\'ingénierie (ECR)',46]];
-document.getElementById('crb').innerHTML=cr.map((c,i)=>`<div class="bar${i===0?' hi':''}"><span>${c[0]}</span><div><i style="width:${c[1]/207*100}%"></i></div><b>${c[1]}</b></div>`).join('');
-
+/* Compétences */
 const cats={lean:'Lean',proj:'Gestion de projets',manu:'Ingénierie manufacturière',lead:'Leadership',outil:'Outils et logiciels'};
-const sk=[
- ['5S','lean'],['Kaizen','lean'],['Travail standardisé','lean'],['Études de temps','lean'],['Balancement de postes','lean'],['Résolution de problèmes','lean'],
+const sk=[['5S','lean'],['Kaizen','lean'],['Travail standardisé','lean'],['Études de temps','lean'],['Balancement de postes','lean'],['Résolution de problèmes','lean'],
  ['Analyses de rentabilité','proj'],['Études de faisabilité','proj'],['Suivi budgétaire','proj'],['Feuilles de route','proj'],['Stage-gate','proj'],['Gantt','proj'],['Reddition de comptes à la direction','proj'],
- ['Réduction des coûts','manu'],['Ingénierie de la valeur','manu'],['Changements d\'ingénierie (ECR, PCN)','manu'],['Gestion de l\'obsolescence','manu'],['Nomenclatures (BOM)','manu'],
- ['Équipes multidisciplinaires','lead'],['Animation d\'idéation','lead'],['Gestion du changement','lead'],['Négociation','lead'],
- ['SolidWorks','outil'],['AutoCAD','outil'],['CATIA','outil'],['Onshape','outil'],['SketchUp','outil'],['Arena','outil'],['AnyLogic','outil'],['SAP (ERP)','outil'],['Power BI','outil'],['Python','outil'],['VBA','outil'],['SQL','outil'],['HTML','outil'],['Excel','outil'],['Access','outil'],['Visio','outil'],['MS Project','outil'],['Planner','outil'],['Wrike','outil']
-];
-const fl=document.getElementById('fl'),skl=document.getElementById('sk');
-const keys=['tout',...Object.keys(cats)];
-fl.innerHTML=keys.map(k=>`<button data-k="${k}" aria-pressed="false">${k==='tout'?'Tout':cats[k]}</button>`).join('');
+ ['Réduction des coûts','manu'],['Ingénierie de la valeur','manu'],["Changements d'ingénierie (ECR, PCN)",'manu'],["Gestion de l'obsolescence",'manu'],['Nomenclatures (BOM)','manu'],
+ ['Équipes multidisciplinaires','lead'],["Animation d'idéation",'lead'],['Gestion du changement','lead'],['Négociation','lead'],
+ ['SolidWorks','outil'],['AutoCAD','outil'],['CATIA','outil'],['Onshape','outil'],['SketchUp','outil'],['Arena','outil'],['AnyLogic','outil'],['SAP (ERP)','outil'],['Power BI','outil'],['Python','outil'],['VBA','outil'],['SQL','outil'],['HTML','outil'],['Excel','outil'],['Access','outil'],['Visio','outil'],['MS Project','outil'],['Planner','outil'],['Wrike','outil']];
+const fl=$('fl'),skl=$('sk');
+fl.innerHTML=['tout',...Object.keys(cats)].map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${k==='tout'?'Tout':cats[k]}</button>`).join('');
 const fb=[...fl.children];
-const filt=k=>{fb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));skl.innerHTML=sk.filter(s=>k==='tout'||s[1]===k).map(s=>`<li>${s[0]}</li>`).join('')};
-fb.forEach(b=>b.addEventListener('click',()=>filt(b.dataset.k)));
-filt('tout');
+const filt=k=>{fb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));skl.innerHTML=sk.filter(s=>k==='tout'||s[1]===k).map((s,i)=>`<li style="--i:${i}">${s[0]}</li>`).join('')};
+fb.forEach(b=>b.addEventListener('click',()=>filt(b.dataset.k)));filt('tout');
+
+/* Mini-jeu : contrôle qualité */
+const C={bg:'#1b1d20',ink:'#ececee',mute:'#9a9da3',belt:'#26282c',str:'#34373c',tire:'#4a4d53',acc:'#ff4f00'};
+const cv=$('qc'),cx=cv.getContext('2d'),qov=$('qov'),DUR=45;
+let W=600,H=280,parts=[],fx=[],run=false,paused=false,demo=true,t=0,spawnIn=0,belt=0,last=0,score=0,combo=0,st={c:0,e:0,f:0,o:0};
+const R=()=>W<520?20:28,beltY=()=>H*.52,insX=()=>W*.7,speed=()=>(W<520?70:100)+t*(W<520?2.6:3.6);
+const wheel=(g,x,y,r,rot,type,a)=>{g.save();g.globalAlpha=a;g.translate(x,y);if(type===2)g.scale(1,.72);g.rotate(rot);
+ g.lineWidth=Math.max(3,r*.2);g.strokeStyle=C.tire;g.beginPath();g.arc(0,0,r*.88,0,7);g.stroke();
+ g.lineWidth=2;g.strokeStyle=C.ink;g.beginPath();if(type===4)g.arc(0,0,r*.7,.55,Math.PI*2-.15);else g.arc(0,0,r*.7,0,7);g.stroke();
+ if(type===4){g.strokeStyle=C.ink;g.lineWidth=1.5;g.beginPath();g.moveTo(r*.66,-r*.06);g.lineTo(r*.8,r*.12);g.lineTo(r*.62,r*.24);g.lineTo(r*.84,r*.38);g.stroke()}
+ g.lineWidth=1.3;g.strokeStyle=C.ink;for(let i=0;i<10;i++){if(type===1&&i>=2&&i<=4)continue;const an=i*Math.PI/5;g.beginPath();g.moveTo(Math.cos(an)*r*.2,Math.sin(an)*r*.2);g.lineTo(Math.cos(an)*r*.7,Math.sin(an)*r*.7);g.stroke()}
+ g.beginPath();g.arc(0,0,r*.2,0,7);if(type===3){g.fillStyle=C.bg;g.fill();g.strokeStyle=C.mute;g.lineWidth=1.5;g.stroke()}else{g.fillStyle=C.acc;g.fill()}
+ g.restore()};
+const pop=(x,y,m,c)=>fx.push({x,y,m,c,l:1.1});
+const draw=()=>{const g=cx,by=beltY(),r=R(),bt=by+r+2,ix=insX();
+ g.fillStyle=C.bg;g.fillRect(0,0,W,H);
+ const gr=g.createLinearGradient(0,30,0,by+r);gr.addColorStop(0,'rgba(255,79,0,.32)');gr.addColorStop(1,'rgba(255,79,0,0)');
+ g.fillStyle=gr;g.beginPath();g.moveTo(ix-8,30);g.lineTo(ix+8,30);g.lineTo(ix+r*1.8,by+r);g.lineTo(ix-r*1.8,by+r);g.closePath();g.fill();
+ g.fillStyle=C.ink;g.fillRect(ix-18,12,36,18);g.fillStyle=C.acc;g.beginPath();g.arc(ix,30,4,0,7);g.fill();
+ g.fillStyle=C.belt;g.fillRect(0,bt,W,16);g.strokeStyle=C.str;g.lineWidth=2;const off=belt%28;
+ for(let x=-28+off;x<W+28;x+=28){g.beginPath();g.moveTo(x,bt+3);g.lineTo(x+9,bt+13);g.stroke()}
+ g.fillStyle=C.str;for(let x=20;x<W;x+=64){g.beginPath();g.arc(x,bt+26,6,0,7);g.fill()}
+ g.font='13px Geist, system-ui, sans-serif';g.fillStyle=C.mute;g.textAlign='left';g.fillText('Entrée',12,bt+52);if(W>=520){g.textAlign='center';g.fillText('Caméra',ix,bt+52)}g.textAlign='right';g.fillText('Expédition',W-12,bt+52);
+ if(demo){[[.16,0],[.42,1],[.86,0]].forEach(([f,ty],i)=>wheel(g,W*f,by,r,i+.4,ty,1))}
+ for(const p of parts)wheel(g,p.x,p.s==='b'?by:p.y,p.r,p.rot,p.type,p.a);
+ g.font='600 14px Geist, system-ui, sans-serif';g.textAlign='center';
+ for(const f of fx){g.globalAlpha=Math.max(0,Math.min(1,f.l*1.4));g.fillStyle=f.c;g.fillText(f.m,f.x,f.y)}g.globalAlpha=1};
+const qsize=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const d=Math.min(2,devicePixelRatio||1);W=w;H=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cx.setTransform(d,0,0,d,0,0);draw()};
+const qro=new ResizeObserver(qsize);qro.observe(cv);
+const hud=()=>{const tot=st.c+st.e;$('qs').textContent=score;$('qt').textContent=Math.max(0,Math.ceil(DUR-t))+' s';$('qd').textContent=(tot?Math.round(st.c/tot*100):100)+' %';$('qx').textContent=combo>1?'×'+combo:'—'};
+const reject=p=>{p.s='o';p.y=beltY();p.vy=-280;const y=beltY()-p.r-16;
+ if(p.type){st.c++;combo++;const gain=10+Math.min(combo-1,5)*2;score+=gain;pop(p.x,y,'+'+gain+(combo>1?' ×'+combo:''),C.ink)}
+ else{st.f++;combo=0;score-=15;pop(p.x,y,'−15 faux rejet',C.acc)}};
+const end=()=>{run=false;const tot=st.c+st.e,det=tot?Math.round(st.c/tot*100):100;let best=+store.get('cv-qc-best')||0;const rec=score>best&&score>0;if(rec){best=score;store.set('cv-qc-best',String(score))}
+ qov.innerHTML=`<h3>${rec?'Nouveau record':'Fin du quart'}</h3><div class="res"><div><b>${score}</b><span>points</span></div><div><b>${det} %</b><span>défauts détectés</span></div><div><b>${st.f}</b><span>faux rejets</span></div><div><b>${st.o}</b><span>roues conformes expédiées</span></div></div><p>Meilleur score sur cet appareil : ${best}</p><button class="btn p" id="qgo2" type="button">Rejouer</button>`;
+ qov.hidden=false;$('qgo2').addEventListener('click',start)};
+const upd=dt=>{t+=dt;const v=speed();belt+=v*dt;spawnIn-=dt;
+ if(spawnIn<=0){const def=Math.random()<.33;parts.push({x:-R(),r:R(),type:def?1+Math.floor(Math.random()*4):0,rot:Math.random()*6,s:'b',y:0,vy:0,a:1});spawnIn=Math.max(.48,1.25-t*.017)*(.75+Math.random()*.5)}
+ for(const p of parts){if(p.s==='b'){p.x+=v*dt;p.rot+=v*dt/p.r;if(p.x-p.r>W){p.s='x';if(p.type){st.e++;combo=0;score-=20;pop(W-70,beltY()-p.r-16,'−20 défaut expédié',C.acc)}else{st.o++;score+=1}}}
+  else if(p.s==='o'){p.vy+=900*dt;p.y+=p.vy*dt;p.x+=30*dt;p.a-=dt*1.5;if(p.a<=0)p.s='x'}}
+ parts=parts.filter(p=>p.s!=='x');for(const f of fx){f.y-=32*dt;f.l-=dt}fx=fx.filter(f=>f.l>0);
+ if(t>=DUR)end()};
+const loop=ts=>{if(!run||paused){last=0;return}const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;upd(dt);draw();hud();if(run&&!paused)requestAnimationFrame(loop)};
+const start=()=>{parts=[];fx=[];t=0;spawnIn=.2;score=0;combo=0;st={c:0,e:0,f:0,o:0};demo=false;run=true;paused=false;last=0;qov.hidden=true;hud();cv.focus({preventScroll:true});requestAnimationFrame(loop)};
+const qcPause=()=>{if(!run||paused)return;paused=true;qov.innerHTML=`<h3>Quart en pause</h3><p>Score actuel : ${score}</p><button class="btn p" id="qres" type="button">Reprendre</button>`;qov.hidden=false;$('qres').addEventListener('click',()=>{paused=false;qov.hidden=true;last=0;cv.focus({preventScroll:true});requestAnimationFrame(loop)})};
+$('qgo').addEventListener('click',start);
+cv.addEventListener('pointerdown',e=>{if(!run||paused)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;for(const p of parts){if(p.s!=='b')continue;const d=Math.hypot(p.x-x,beltY()-y);if(d<p.r+12&&d<bd){bd=d;best=p}}if(best)reject(best)});
+cv.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!run){if(qov.hidden||!paused)start();return}if(paused)return;const ix=insX();let best=null,bd=1e9;for(const p of parts){if(p.s!=='b')continue;const d=Math.abs(p.x-ix);if(d<p.r*1.8&&d<bd){bd=d;best=p}}if(best)reject(best)}else if(e.key==='Escape')qcPause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)qcPause()});
+const qleg=$('qleg');
+[['Conforme',0],['Rayons manquants',1],['Roue voilée',2],['Moyeu absent',3],['Jante fissurée',4]].forEach(([n,ty])=>{const s=document.createElement('span'),c=document.createElement('canvas'),g=c.getContext('2d');c.width=80;c.height=80;g.scale(2,2);wheel(g,20,20,17,.3,ty,1);s.appendChild(c);s.appendChild(document.createTextNode(n));qleg.appendChild(s)});
+
+/* Mini-jeu : balancement de ligne */
+const TK=50,NS=4,SC=80;
+const tasks=[
+ {id:'T1',n:'Préparer le cadre',t:25,p:[]},
+ {id:'T2',n:"Poser l'axe arrière",t:20,p:['T1']},
+ {id:'T3',n:'Monter les roulettes avant',t:30,p:['T1']},
+ {id:'T4',n:'Monter les roues arrière',t:35,p:['T2']},
+ {id:'T5',n:'Installer le siège',t:25,p:['T1']},
+ {id:'T6',n:'Installer le dossier',t:20,p:['T5']},
+ {id:'T7',n:'Régler les freins',t:15,p:['T4']},
+ {id:'T8',n:'Contrôle final',t:20,p:['T3','T6','T7']}];
+const SUM=tasks.reduce((a,k)=>a+k.t,0);
+const asg={};let sel=null,fk=null,lbWon=false,lmsg='';
+const lb=$('lb');
+const burst=el=>{if(RM)return;const r=el.getBoundingClientRect();for(let i=0;i<30;i++){const s=document.createElement('i'),a=Math.random()*Math.PI*2,d=90+Math.random()*170;s.className='cf';s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+Math.min(r.height/2,240))+'px';s.style.setProperty('--x',(Math.cos(a)*d).toFixed(0)+'px');s.style.setProperty('--y',(Math.sin(a)*d-70).toFixed(0)+'px');s.style.background=i%3?C.acc:C.ink;document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}};
+const lbRender=()=>{
+ const load=new Array(NS).fill(0);tasks.forEach(k=>{if(asg[k.id]>=0)load[asg[k.id]]+=k.t});
+ const chip=k=>`<button type="button" class="tk${sel===k.id?' sel':''}" draggable="true" data-id="${k.id}" aria-pressed="${sel===k.id}"><b>${k.id}</b>${k.n}<span>${k.t} s${k.p.length?' · après '+k.p.join(', '):''}</span></button>`;
+ const pool=tasks.filter(k=>asg[k.id]<0);
+ let h=`<div class="zone" data-z="-1"><button type="button" class="zh">Tâches à placer <span>${pool.length}</span></button><div class="zc">${pool.map(chip).join('')||'<p class="em">Toutes les tâches sont placées.</p>'}</div></div><div class="sts">`;
+ for(let s=0;s<NS;s++){const L=load[s];h+=`<div class="zone${L>TK?' over':L>0?' ok':''}" data-z="${s}"><button type="button" class="zh">Poste ${s+1} <span>${L} s / ${TK} s</span></button><div class="lbar"><i style="width:${Math.min(100,L/SC*100)}%"></i><em style="left:${TK/SC*100}%"></em></div><div class="zc">${tasks.filter(k=>asg[k.id]===s).map(chip).join('')}</div></div>`}
+ lb.innerHTML=h+'</div>';lb.classList.toggle('picking',!!sel);
+ const viol=[];tasks.forEach(k=>{const s=asg[k.id];if(s<0)return;k.p.forEach(q=>{if(asg[q]<0||asg[q]>s)viol.push(`${k.id} doit venir après ${q}`)})});
+ const all=!pool.length,cyc=Math.max(...load),eff=all&&cyc?Math.round(SUM/(NS*cyc)*100):null;
+ $('lm').innerHTML=`<div><b>${cyc} s</b><span>temps de cycle (takt ${TK} s)</span></div><div><b>${eff===null?'—':eff+' %'}</b><span>efficacité de la ligne</span></div><div><b>${viol.length}</b><span>contrainte${viol.length>1?'s':''} non respectée${viol.length>1?'s':''}</span></div>`;
+ const won=all&&!viol.length&&cyc<=TK,lv=$('lv');
+ if(lmsg){lv.textContent=lmsg;lmsg=''}
+ else if(viol.length)lv.textContent=viol.join(' · ');
+ else if(won)lv.textContent=`Ligne équilibrée : ${eff} % d'efficacité${eff===95?", l'optimum pour 4 postes.":'.'}`;
+ else if(all)lv.textContent=`Un poste dépasse le takt de ${TK} s : déplacez une tâche.`;
+ else lv.textContent=sel?`${sel} sélectionnée : choisissez un poste.`:'Sélectionnez une tâche, puis un poste.';
+ lv.classList.toggle('win',won);
+ if(won&&!lbWon)burst(lb);lbWon=won;
+ if(fk){const el=lb.querySelector(fk);if(el)el.focus({preventScroll:true});fk=null}};
+const moveTo=(id,z)=>{asg[id]=z;sel=null;fk=`.zone[data-z="${z}"] .zh`;lbRender()};
+lb.addEventListener('click',e=>{const tk=e.target.closest('.tk');if(tk){sel=sel===tk.dataset.id?null:tk.dataset.id;fk=`.tk[data-id="${tk.dataset.id}"]`;lbRender();return}const z=e.target.closest('.zone');if(z&&sel)moveTo(sel,+z.dataset.z)});
+lb.addEventListener('dragstart',e=>{const tk=e.target.closest('.tk');if(!tk)return;sel=tk.dataset.id;e.dataTransfer.setData('text/plain',sel);e.dataTransfer.effectAllowed='move';lb.classList.add('picking')});
+lb.addEventListener('dragover',e=>{if(e.target.closest('.zone'))e.preventDefault()});
+lb.addEventListener('drop',e=>{const z=e.target.closest('.zone');if(!z)return;e.preventDefault();const id=e.dataTransfer.getData('text/plain')||sel;if(id)moveTo(id,+z.dataset.z)});
+lb.addEventListener('dragend',()=>lb.classList.toggle('picking',!!sel));
+const lreset=()=>{tasks.forEach(k=>asg[k.id]=-1);sel=null;lbWon=false;lbRender()};
+$('lreset').addEventListener('click',lreset);
+$('lsolve').addEventListener('click',()=>{const t0=performance.now(),n=tasks.length,ix={};tasks.forEach((k,i)=>ix[k.id]=i);const a=new Array(n).fill(0),L=new Array(NS);let best=null,bc=1e9,cnt=0;
+ for(let c=0,tot=NS**n;c<tot;c++){let x=c;for(let i=0;i<n;i++){a[i]=x%NS;x=(x-a[i])/NS}cnt++;let ok=true;
+  for(let i=0;i<n&&ok;i++)for(const q of tasks[i].p)if(a[ix[q]]>a[i]){ok=false;break}
+  if(!ok)continue;L.fill(0);for(let i=0;i<n;i++)L[a[i]]+=tasks[i].t;const m=Math.max(...L);if(m<bc){bc=m;best=a.slice()}}
+ const ms=performance.now()-t0;tasks.forEach((k,i)=>asg[k.id]=best[i]);sel=null;lbWon=false;
+ lmsg=`Recherche exhaustive : ${cnt.toLocaleString('fr-CA')} combinaisons testées en ${ms.toFixed(1).replace('.',',')} ms. Temps de cycle optimal : ${bc} s, efficacité ${Math.round(SUM/(NS*bc)*100)} %.`;lbRender()});
+lreset();
+
+/* Onglets de l'atelier */
+const at=[...document.querySelectorAll('#atabs [role=tab]')],ap=[...document.querySelectorAll('.apan')];
+const atab=i=>{at.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});ap.forEach((p,j)=>p.hidden=j!==i);if(i!==0)qcPause()};
+at.forEach((b,i)=>b.addEventListener('click',()=>atab(i)));
+$('atabs').addEventListener('keydown',e=>{const i=at.indexOf(document.activeElement);if(i<0||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:at.length-1))%at.length;atab(n);at[n].focus()});
+
+/* Terminal */
+const tout=$('tout'),tin=$('tin'),hist=[];let hi=0;
+const line=(txt,cls)=>{const d=document.createElement('div');if(cls)d.className=cls;d.textContent=txt;tout.appendChild(d);tout.scrollTop=tout.scrollHeight};
+const CMDS={
+ aide:()=>['Commandes disponibles :','  profil        qui je suis','  experience    mon parcours professionnel','  economies     économies réalisées chez ABB','  competences   méthodes et logiciels','  contact       me joindre','  jeu           lancer le contrôle qualité','  date          date et heure','  effacer       vider le terminal'],
+ profil:()=>['Younes El Matar, CPI en génie industriel (Polytechnique Montréal).',"De l'atelier d'assemblage au comité exécutif : réduction des coûts,",'amélioration continue et gestion de projets manufacturiers.'],
+ experience:()=>['2024 – auj.  ABB · spécialiste en ingénierie manufacturière, chef de projets','2023 – 2024  Bombardier · stagiaire en amélioration continue (+15 %)','2022 – 2024  Canadian Tire · superviseur'],
+ economies:()=>['2025  '+'█'.repeat(15)+'  300 k$ US','2026  '+'█'.repeat(21)+'  420 k$ US','Total 720 k$ US · +40 % en un an'],
+ competences:()=>['Lean       5S, Kaizen, travail standardisé, études de temps, balancement','Projets    rentabilité, faisabilité, budget, stage-gate, feuilles de route','Logiciels  SolidWorks, AutoCAD, CATIA, SAP, Power BI, Python, VBA, SQL, HTML'],
+ contact:()=>['Téléphone  +1 (514) 557-8708','Courriel   '+MAIL],
+ jeu:()=>{atab(0);$('atelier').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(start,450);return['Lancement du contrôle qualité…']},
+ date:()=>[new Date().toLocaleString('fr-CA',{dateStyle:'full',timeStyle:'short'})],
+ effacer:()=>{tout.textContent='';return[]},
+ 'sudo embaucher':()=>['[sudo] vérification du profil… ok','Accès accordé.','Prochaine étape : un appel avec Younes au +1 (514) 557-8708.']};
+const alias={help:'aide',clear:'effacer',cls:'effacer','expérience':'experience','économies':'economies','compétences':'competences',game:'jeu',whoami:'profil'};
+const exec=raw=>{const c=raw.trim().toLowerCase().replace(/\s+/g,' ');line('visiteur@cv:~$ '+raw,'cmd');if(!c)return;hist.push(raw);hi=hist.length;const f=CMDS[alias[c]||c];
+ if(f)f().forEach(l=>line(l));else if(c.startsWith('sudo'))line('Permission refusée. Essayez : sudo embaucher','err');else line(`Commande introuvable : ${raw.trim()}. Tapez aide.`,'err')};
+$('tform').addEventListener('submit',e=>{e.preventDefault();exec(tin.value);tin.value=''});
+tin.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();if(hi>0){hi--;tin.value=hist[hi]}}else if(e.key==='ArrowDown'){e.preventDefault();if(hi<hist.length-1){hi++;tin.value=hist[hi]}else{hi=hist.length;tin.value=''}}else if(e.key==='Tab'){const v=tin.value.trim().toLowerCase(),m=Object.keys(CMDS).filter(k=>k.startsWith(v));if(v&&m.length===1){e.preventDefault();tin.value=m[0]}}});
+$('tsug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)exec(b.textContent)});
+line('CV de Younes El Matar · terminal interactif');line('Tapez aide, ou touchez une commande ci-dessous.');
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
