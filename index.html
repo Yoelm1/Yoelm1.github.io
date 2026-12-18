@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Younes El Matar — CV</title>
-<meta name="claude:search" content="CV web interactif d'un spécialiste en génie industriel : engrenages animés, cartes de réalisations qui se soulèvent et se retournent, mini-jeux de contrôle qualité et de balancement de ligne, terminal de commandes. Thème aluminium et anthracite avec un accent orange. Aussi appelé curriculum vitae en ligne ou portfolio professionnel.">
+<meta name="claude:search" content="CV web interactif et bilingue (français, anglais) d'un spécialiste en génie industriel : engrenages animés, cartes de réalisations qui se soulèvent et se retournent, mini-jeux de contrôle qualité et de balancement de ligne, terminal de commandes. Thème aluminium et anthracite avec un accent orange. Aussi appelé curriculum vitae en ligne ou portfolio professionnel.">
 <meta name="description" content="CV interactif de Younes El Matar, CPI en génie industriel : amélioration continue, réduction des coûts et gestion de projets manufacturiers.">
 <meta property="og:title" content="Younes El Matar, CPI — Génie industriel">
 <meta property="og:description" content="Amélioration continue, réduction des coûts et gestion de projets manufacturiers. CV interactif.">
@@ -32,6 +32,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
 .rv.in{animation:rv .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rv{from{opacity:0;transform:translateY(28px)}}
+html.sw .tx{opacity:0;filter:blur(6px);transform:translateY(6px)}
+.tx{transition:opacity .26s ease,filter .26s ease,transform .26s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -47,21 +49,27 @@ nav .scroll a{flex:none;color:var(--mute);text-decoration:none;padding:10px 14px
 nav .scroll a:hover,nav .scroll a.on{color:var(--ink);background:var(--card)}
 nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
 @media(min-width:900px){nav{position:sticky;top:0}}
-@media(max-width:600px){nav b{display:none}nav .scroll{margin-inline-start:0}}
+@media(max-width:600px){nav b{display:none}nav .w{gap:10px}nav .scroll{margin-inline-start:0;flex:1 1 auto}}
+.lsw{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:none;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.lsw button{position:relative;z-index:1;min-width:46px;min-height:38px;border:0;background:none;border-radius:999px;font-weight:600;font-size:14px;color:var(--mute);transition:color .3s}
+.lsw button[aria-pressed=true]{color:#fff}
+.lsw .th{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--acc);box-shadow:0 6px 18px -6px var(--glow);transition:transform .45s cubic-bezier(.3,.7,.2,1.15)}
+.lsw[data-l=en] .th{transform:translateX(100%)}
 </style>
 <div id="pg"></div>
 <nav aria-label="Sections"><div class="w"><b>Younes El Matar</b><div class="scroll">
-<a href="#parcours">Parcours</a><a href="#realisations">Réalisations</a><a href="#experience">Expérience</a><a href="#atelier">Atelier</a><a href="#competences">Compétences</a><a href="#contact">Contact</a>
-</div></div></nav>
+<a href="#parcours" data-t="n1">Parcours</a><a href="#realisations" data-t="n2">Réalisations</a><a href="#experience" data-t="n3">Expérience</a><a href="#atelier" data-t="n4">Atelier</a><a href="#competences" data-t="n5">Compétences</a><a href="#contact" data-t="n6">Contact</a>
+</div><div class="lsw" id="lsw" data-l="fr" role="group" aria-label="Langue · Language"><button type="button" data-l="fr" lang="fr" aria-pressed="true" aria-label="Français">FR</button><button type="button" data-l="en" lang="en" aria-pressed="false" aria-label="English">EN</button><i class="th"></i></div></div></nav>
 
 <style>
 .hero{padding:56px 0 64px;background:radial-gradient(circle at 76% 46%,rgba(255,79,0,.17),transparent 40%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 48px;align-items:center}
 .hero h1{font-size:clamp(42px,6.6vw,68px);letter-spacing:-.04em}
 .hero .t{margin:16px 0 0;font-size:clamp(18px,2vw,21px);color:var(--accInk);font-weight:500}
-.hero .p{margin:18px 0 0;font-size:18px;max-width:50ch}
+.hero p.p{margin:18px 0 0;font-size:18px;max-width:50ch}
 .ct{display:flex;flex-wrap:wrap;gap:6px 20px;margin:20px 0 0;font-size:15px;color:var(--mute)}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cta .btn{min-width:216px;justify-content:center}
 .gear{width:100%;height:auto;display:block;overflow:visible;cursor:grab}
 .gear .g{fill:var(--card);stroke:var(--ink);stroke-width:1.6;fill-rule:evenodd}
 .gear .g2{fill:var(--acc);fill-rule:evenodd;filter:drop-shadow(0 0 16px var(--glow))}
@@ -73,20 +81,20 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
 .gear .sm{fill:var(--mute);font-size:13px}
 @media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.gear{max-width:540px;margin:0 auto}}
 </style>
-<header class="hero" id="top"><div class="w">
+<header class="hero" id="top"><div class="w tx">
   <div class="rv">
-    <h1>Younes El Matar, CPI</h1>
-    <p class="t">Génie industriel · amélioration continue · gestion de projets manufacturiers</p>
-    <p class="p">De l'atelier d'assemblage jusqu'au comité exécutif : je pilote des projets de réduction des coûts avec des équipes multidisciplinaires et je livre des résultats chiffrés.</p>
-    <div class="ct"><span>+1 (514) 557-8708</span><span>youneselmatar@gmail.com</span><span>Permis de conduire</span></div>
+    <h1 data-t="h1">Younes El Matar, CPI</h1>
+    <p class="t" data-t="h_t">Génie industriel · amélioration continue · gestion de projets manufacturiers</p>
+    <p class="p" data-t="h_p">De l'atelier d'assemblage jusqu'au comité exécutif : je pilote des projets de réduction des coûts avec des équipes multidisciplinaires et je livre des résultats chiffrés.</p>
+    <div class="ct"><span>+1 (514) 557-8708</span><span>youneselmatar@gmail.com</span><span data-t="h_lic">Permis de conduire</span></div>
     <div class="cta">
-      <button class="btn p" type="button" data-copy>Copier mon courriel</button>
-      <a class="btn" href="#atelier">Essayer l'atelier</a>
-      <a class="btn" id="pdf" href="CV-Younes-El-Matar.pdf" target="_blank" rel="noopener" hidden>CV en PDF</a>
+      <button class="btn p" type="button" data-copy data-t="copy">Copier mon courriel</button>
+      <a class="btn" href="#atelier" data-t="h_try">Essayer l'atelier</a>
+      <a class="btn" id="pdf" href="CV-Younes-El-Matar.pdf" target="_blank" rel="noopener" hidden data-t="h_pdf">CV en PDF</a>
     </div>
   </div>
   <svg class="gear rv" id="gsvg" viewBox="20 60 440 360" role="img" aria-labelledby="gt">
-    <title id="gt">Dessin technique de deux engrenages ; la cote du grand engrenage indique 720 k$ US d'économies réalisées chez ABB en 2025 et 2026</title>
+    <title id="gt" data-t="g_title">Dessin technique de deux engrenages ; la cote du grand engrenage indique 720 k$ US d'économies réalisées chez ABB en 2025 et 2026</title>
     <line class="cl" x1="36" y1="210" x2="452" y2="210"/>
     <line class="cl" x1="180" y1="74" x2="180" y2="342"/>
     <line class="cl" x1="348" y1="124" x2="348" y2="296"/>
@@ -96,10 +104,10 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
     <path id="gB" class="g2" d="M392.3 202.1L419.8 204.1A72.0 72.0 0 0 1 419.8 215.9L392.3 217.9A45.0 45.0 0 0 1 388.5 229.7L388.5 229.7L409.5 247.4A72.0 72.0 0 0 1 402.6 256.9L379.2 242.4A45.0 45.0 0 0 1 369.2 249.7L369.2 249.7L375.8 276.4A72.0 72.0 0 0 1 364.6 280.1L354.2 254.6A45.0 45.0 0 0 1 341.8 254.6L341.8 254.6L331.4 280.1A72.0 72.0 0 0 1 320.2 276.4L326.8 249.7A45.0 45.0 0 0 1 316.8 242.4L316.8 242.4L293.4 256.9A72.0 72.0 0 0 1 286.5 247.4L307.5 229.7A45.0 45.0 0 0 1 303.7 217.9L303.7 217.9L276.2 215.9A72.0 72.0 0 0 1 276.2 204.1L303.7 202.1A45.0 45.0 0 0 1 307.5 190.3L307.5 190.3L286.5 172.6A72.0 72.0 0 0 1 293.4 163.1L316.8 177.6A45.0 45.0 0 0 1 326.8 170.3L326.8 170.3L320.2 143.6A72.0 72.0 0 0 1 331.4 139.9L341.8 165.4A45.0 45.0 0 0 1 354.2 165.4L354.2 165.4L364.6 139.9A72.0 72.0 0 0 1 375.8 143.6L369.2 170.3A45.0 45.0 0 0 1 379.2 177.6L379.2 177.6L402.6 163.1A72.0 72.0 0 0 1 409.5 172.6L388.5 190.3A45.0 45.0 0 0 1 392.3 202.1ZM335.0 210.0a13.0 13.0 0 1 0 26.0 0a13.0 13.0 0 1 0 -26.0 0Z" transform="rotate(18 348 210)"/>
     <path class="dim" d="M60 336v44M300 336v44M60 372h240"/>
     <path class="ah" d="M60 372l13-4.5v9zM300 372l-13-4.5v9z"/>
-    <text x="180" y="362" text-anchor="middle">Ø 720 k$ US</text>
-    <text class="sm" x="180" y="400" text-anchor="middle">économies réalisées chez ABB, 2025–2026</text>
+    <text x="180" y="362" text-anchor="middle" data-t="g_dim">Ø 720 k$ US</text>
+    <text class="sm" x="180" y="400" text-anchor="middle" data-t="g_cap">économies réalisées chez ABB, 2025–2026</text>
     <text class="sm" x="60" y="94">z = 18</text>
-    <text class="sm" x="348" y="116" text-anchor="middle">z = 10 · i = 1,8</text>
+    <text class="sm" x="348" y="116" text-anchor="middle" data-t="g_b">z = 10 · i = 1,8</text>
   </svg>
 </div></header>
 
@@ -129,9 +137,9 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
 .hint{font-size:14px;color:var(--mute);margin:8px 0 0}
 @media(max-width:760px){.mk b{display:none}.mk[aria-pressed=true] b{display:block}}
 </style>
-<section id="parcours"><div class="w">
-  <h2 class="rv">Parcours</h2>
-  <p class="lead rv">Cliquez sur une étape de l'échelle, ou utilisez les flèches gauche et droite du clavier.</p>
+<section id="parcours"><div class="w tx">
+  <h2 class="rv" data-t="s_parc">Parcours</h2>
+  <p class="lead rv" data-t="s_parc_l">Cliquez sur une étape de l'échelle, ou utilisez les flèches gauche et droite du clavier.</p>
   <div class="rd rv" id="rd" aria-live="polite">
     <div class="when">2024 – aujourd'hui</div>
     <h3>Spécialiste en ingénierie manufacturière, ABB</h3>
@@ -170,21 +178,21 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
 .mb b{text-align:end;white-space:nowrap}
 .ico{width:14px;height:14px;flex:none}
 </style>
-<section id="realisations"><div class="w">
-  <h2 class="rv">Réalisations</h2>
-  <p class="lead rv">Survolez une carte pour l'éclairer, cliquez dessus pour la retourner et voir le détail.</p>
+<section id="realisations"><div class="w tx">
+  <h2 class="rv" data-t="s_real">Réalisations</h2>
+  <p class="lead rv" data-t="s_real_l">Survolez une carte pour l'éclairer, cliquez dessus pour la retourner et voir le détail.</p>
   <div class="cards rv">
     <div class="fl" style="--d:0s"><button class="cd" type="button" aria-pressed="false"><span class="in">
-      <span class="f fr"><span class="n a" data-n="720" data-suf=" k$ US">720 k$ US</span><span class="l">d'économies réalisées chez ABB en deux ans</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
-      <span class="f bk"><span class="h">Économies chez ABB</span>
+      <span class="f fr"><span class="n a" data-n="720" data-suf=" k$ US" data-ep="US$" data-es="K">720 k$ US</span><span class="l" data-t="l1">d'économies réalisées chez ABB en deux ans</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span data-t="k_more">Cliquez pour le détail</span></span></span>
+      <span class="f bk" data-t="bk1"><span class="h">Économies chez ABB</span>
         <span class="mb"><span class="r"><span>2025</span><span class="tr"><span class="fi" style="width:71.4%"></span></span><b>300 k$ US</b></span><span class="r"><span>2026</span><span class="tr"><span class="fi" style="width:100%"></span></span><b>420 k$ US</b></span></span>
         <span class="t"><span class="ac">+40 % en un an</span>, sur les portefeuilles CIP, VE et BCP : idéation, analyse de rentabilité, puis suivi des dépenses jusqu'à l'atteinte des économies.</span>
         <span class="k">Cliquez pour revenir</span></span>
     </span></button></div>
 
     <div class="fl" style="--d:-1.2s"><button class="cd" type="button" aria-pressed="false"><span class="in">
-      <span class="f fr"><span class="n" data-n="15" data-pre="+" data-suf=" %">+15 %</span><span class="l">de productivité sur un poste d'assemblage chez Bombardier</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
-      <span class="f bk"><span class="h">Bombardier · 2023–2024</span>
+      <span class="f fr"><span class="n" data-n="15" data-pre="+" data-suf=" %" data-es="%">+15 %</span><span class="l" data-t="l2">de productivité sur un poste d'assemblage chez Bombardier</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span data-t="k_more">Cliquez pour le détail</span></span></span>
+      <span class="f bk" data-t="bk2"><span class="h">Bombardier · 2023–2024</span>
         <span class="t"><span class="ac">5S :</span> rangements et outillages du poste standardisés.</span>
         <span class="t"><span class="ac">Balancement :</span> poste rééquilibré et séquence d'assemblage révisée au complet.</span>
         <span class="t"><span class="ac">Mesure :</span> études de temps détaillées, ateliers Kaizen.</span>
@@ -192,32 +200,32 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
     </span></button></div>
 
     <div class="fl" style="--d:-2.4s"><button class="cd" type="button" aria-pressed="false"><span class="in">
-      <span class="f fr"><span class="n" data-n="358">358</span><span class="l">demandes de changement suivies dans mes tableaux de bord</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
-      <span class="f bk"><span class="h">Processus de changements</span>
+      <span class="f fr"><span class="n" data-n="358">358</span><span class="l" data-t="l3">demandes de changement suivies dans mes tableaux de bord</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span data-t="k_more">Cliquez pour le détail</span></span></span>
+      <span class="f bk" data-t="bk3"><span class="h">Processus de changements</span>
         <span class="mb"><span class="r"><span>PCN</span><span class="tr"><span class="fi" style="width:100%"></span></span><b>207</b></span><span class="r"><span>Réactivation</span><span class="tr"><span class="fi" style="width:50.7%"></span></span><b>105</b></span><span class="r"><span>ECR</span><span class="tr"><span class="fi" style="width:22.2%"></span></span><b>46</b></span></span>
         <span class="t">Revue, analyse, approbation et implantation avec une équipe multidisciplinaire. Suivi des statuts, priorités et délais d'exécution.</span>
         <span class="k">Cliquez pour revenir</span></span>
     </span></button></div>
 
     <div class="fl" style="--d:-3.6s"><button class="cd" type="button" aria-pressed="false"><span class="in">
-      <span class="f fr"><span class="n" data-n="13">13</span><span class="l">personnes dans l'équipe manufacturière que je soutiens</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
-      <span class="f bk"><span class="h">Soutien à la production</span>
+      <span class="f fr"><span class="n" data-n="13">13</span><span class="l" data-t="l4">personnes dans l'équipe manufacturière que je soutiens</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span data-t="k_more">Cliquez pour le détail</span></span></span>
+      <span class="f bk" data-t="bk4"><span class="h">Soutien à la production</span>
         <span class="t">Résolution des obstacles quotidiens : problèmes de procédés, erreurs de nomenclature (BOM).</span>
         <span class="t">Participation aux réunions de gestion visuelle des autres départements.</span>
         <span class="k">Cliquez pour revenir</span></span>
     </span></button></div>
 
     <div class="fl" style="--d:-4.8s"><button class="cd" type="button" aria-pressed="false"><span class="in">
-      <span class="f fr"><span class="n" data-n="12">12</span><span class="l">présentations par an au comité exécutif</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
-      <span class="f bk"><span class="h">Reddition de comptes</span>
+      <span class="f fr"><span class="n" data-n="12">12</span><span class="l" data-t="l5">présentations par an au comité exécutif</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span data-t="k_more">Cliquez pour le détail</span></span></span>
+      <span class="f bk" data-t="bk5"><span class="h">Reddition de comptes</span>
         <span class="t">Chaque mois, une synthèse des trois portefeuilles pour la direction : avancement, budget, économies et risques sur la livraison.</span>
         <span class="t">Analyses de rentabilité et études de faisabilité préparées pour chaque projet.</span>
         <span class="k">Cliquez pour revenir</span></span>
     </span></button></div>
 
     <div class="fl" style="--d:-6s"><button class="cd" type="button" aria-pressed="false"><span class="in">
-      <span class="f fr"><span class="n">2027</span><span class="l">examen professionnel de l'Ordre des ingénieurs du Québec</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
-      <span class="f bk"><span class="h">Formation</span>
+      <span class="f fr"><span class="n">2027</span><span class="l" data-t="l6">examen professionnel de l'Ordre des ingénieurs du Québec</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span data-t="k_more">Cliquez pour le détail</span></span></span>
+      <span class="f bk" data-t="bk6"><span class="h">Formation</span>
         <span class="t"><span class="ac">Baccalauréat en génie industriel</span>, Polytechnique Montréal, 2021–2025.</span>
         <span class="t"><span class="ac">CPI</span> à l'Ordre des ingénieurs du Québec, examen professionnel prévu en 2027.</span>
         <span class="k">Cliquez pour revenir</span></span>
@@ -242,14 +250,14 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
 .job ul{margin:16px 0 0;padding-left:20px}.job li{margin-bottom:7px}
 @media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="experience"><div class="w">
-  <h2 class="rv">Expérience</h2>
-  <p class="lead rv">Chez ABB, je pilote trois portefeuilles avec la même équipe multidisciplinaire : génie mécanique et électronique, qualité, codes et normes, gestion de produit et approvisionnement stratégique.</p>
+<section id="experience"><div class="w tx">
+  <h2 class="rv" data-t="s_exp">Expérience</h2>
+  <p class="lead rv" data-t="s_exp_l">Chez ABB, je pilote trois portefeuilles avec la même équipe multidisciplinaire : génie mécanique et électronique, qualité, codes et normes, gestion de produit et approvisionnement stratégique.</p>
   <div class="abb">
     <div class="rv">
       <h3>ABB</h3>
-      <div class="meta">Spécialiste en ingénierie manufacturière et chef de projets · Division Éclairage d'urgence · 2024 – aujourd'hui</div>
-      <ul>
+      <div class="meta" data-t="abb_meta">Spécialiste en ingénierie manufacturière et chef de projets · Division Éclairage d'urgence · 2024 – aujourd'hui</div>
+      <ul data-t="abb_ul">
         <li>Séances d'idéation interdépartementales pour bâtir la feuille de route annuelle.</li>
         <li>Analyses de rentabilité, études de faisabilité, budget et suivi des dépenses de chaque projet.</li>
         <li>Présentation mensuelle des portefeuilles au comité exécutif.</li>
@@ -259,24 +267,24 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
     </div>
     <div class="pcards rv">
       <div class="fl" style="--d:-.8s"><button class="cd" type="button" aria-pressed="false"><span class="in">
-        <span class="f fr"><span class="n a">CIP</span><span class="l">Réduction des coûts</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
-        <span class="f bk"><span class="h">Cost improvement process</span><span class="t">Baisser le coût des produits <span class="ac">sans modifier leur conception</span> ni leur architecture : procédés, achats, composants, standards.</span><span class="k">Cliquez pour revenir</span></span>
+        <span class="f fr"><span class="n a">CIP</span><span class="l" data-t="p1l">Réduction des coûts</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span data-t="k_more">Cliquez pour le détail</span></span></span>
+        <span class="f bk" data-t="bkp1"><span class="h">Cost improvement process</span><span class="t">Baisser le coût des produits <span class="ac">sans modifier leur conception</span> ni leur architecture : procédés, achats, composants, standards.</span><span class="k">Cliquez pour revenir</span></span>
       </span></button></div>
       <div class="fl" style="--d:-2.6s"><button class="cd" type="button" aria-pressed="false"><span class="in">
-        <span class="f fr"><span class="n a">VE</span><span class="l">Ingénierie de la valeur</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
-        <span class="f bk"><span class="h">Value engineering</span><span class="t">Projets de <span class="ac">5 à 15 mois</span>, jusqu'à la reconception complète d'un produit, pour un impact plus fort sur les économies annuelles.</span><span class="k">Cliquez pour revenir</span></span>
+        <span class="f fr"><span class="n a">VE</span><span class="l" data-t="p2l">Ingénierie de la valeur</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span data-t="k_more">Cliquez pour le détail</span></span></span>
+        <span class="f bk" data-t="bkp2"><span class="h">Value engineering</span><span class="t">Projets de <span class="ac">5 à 15 mois</span>, jusqu'à la reconception complète d'un produit, pour un impact plus fort sur les économies annuelles.</span><span class="k">Cliquez pour revenir</span></span>
       </span></button></div>
       <div class="fl" style="--d:-4.4s"><button class="cd" type="button" aria-pressed="false"><span class="in">
-        <span class="f fr"><span class="n a">BCP</span><span class="l">Continuité des affaires</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Cliquez pour le détail</span></span>
-        <span class="f bk"><span class="h">Business continuity plan</span><span class="t">Solutions et conceptions alternatives pour les <span class="ac">composants en fin de vie</span>, afin de garder les produits sur le marché.</span><span class="k">Cliquez pour revenir</span></span>
+        <span class="f fr"><span class="n a">BCP</span><span class="l" data-t="p3l">Continuité des affaires</span><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span data-t="k_more">Cliquez pour le détail</span></span></span>
+        <span class="f bk" data-t="bkp3"><span class="h">Business continuity plan</span><span class="t">Solutions et conceptions alternatives pour les <span class="ac">composants en fin de vie</span>, afin de garder les produits sur le marché.</span><span class="k">Cliquez pour revenir</span></span>
       </span></button></div>
     </div>
   </div>
   <div class="jobs">
     <div class="job rv">
       <h3>Bombardier</h3>
-      <div class="meta">Stagiaire en amélioration continue et gestion de projet · 2023 – 2024</div>
-      <ul>
+      <div class="meta" data-t="bomb_meta">Stagiaire en amélioration continue et gestion de projet · 2023 – 2024</div>
+      <ul data-t="bomb_ul">
         <li><b>+15 % de productivité</b> sur un poste d'assemblage : 5S, outillages standardisés, balancement et séquence révisée.</li>
         <li>Études de temps détaillées pour appuyer le balancement des postes.</li>
         <li>Kaizen et ateliers de résolution de problèmes avec la production.</li>
@@ -284,8 +292,8 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
     </div>
     <div class="job rv">
       <h3>Canadian Tire</h3>
-      <div class="meta">Superviseur · 2022 – 2024</div>
-      <ul>
+      <div class="meta" data-t="ct_meta">Superviseur · 2022 – 2024</div>
+      <ul data-t="ct_ul">
         <li>Formation et encadrement du personnel.</li>
         <li>Répartition des tâches, qualité du travail et du service à la clientèle.</li>
       </ul>
@@ -316,19 +324,19 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
 .leg canvas{width:40px;height:40px}
 .rules{margin:10px 0 0;font-size:14px;color:var(--mute)}
 </style>
-<section id="atelier" class="band"><div class="w">
-  <h2 class="rv">Atelier</h2>
-  <p class="lead rv">Trois petits outils codés en JavaScript, sans bibliothèque, autour de mon métier : l'inspection qualité, le balancement de ligne et un terminal.</p>
-  <div class="atabs rv" id="atabs" role="tablist" aria-label="Outils de l'atelier">
-    <button role="tab" id="at0" aria-controls="ap0" aria-selected="true">Contrôle qualité</button>
-    <button role="tab" id="at1" aria-controls="ap1" aria-selected="false" tabindex="-1">Balancement de ligne</button>
-    <button role="tab" id="at2" aria-controls="ap2" aria-selected="false" tabindex="-1">Terminal</button>
+<section id="atelier" class="band"><div class="w tx">
+  <h2 class="rv" data-t="s_lab">Atelier</h2>
+  <p class="lead rv" data-t="s_lab_l">Trois petits outils codés en JavaScript, sans bibliothèque, autour de mon métier : l'inspection qualité, le balancement de ligne et un terminal.</p>
+  <div class="atabs rv" id="atabs" role="tablist" aria-label="Outils de l'atelier" data-ta="aria-label:a_tabs">
+    <button role="tab" id="at0" aria-controls="ap0" aria-selected="true" data-t="tab1">Contrôle qualité</button>
+    <button role="tab" id="at1" aria-controls="ap1" aria-selected="false" tabindex="-1" data-t="tab2">Balancement de ligne</button>
+    <button role="tab" id="at2" aria-controls="ap2" aria-selected="false" tabindex="-1" data-t="tab3">Terminal</button>
   </div>
 
   <div class="apan" id="ap0" role="tabpanel" aria-labelledby="at0">
     <div class="frame">
-      <div class="hud" aria-live="off"><span><b id="qs">0</b>points</span><span><b id="qt">45 s</b>restantes</span><span><b id="qd">100 %</b>défauts détectés</span><span><b id="qx">—</b>série</span></div>
-      <canvas id="qc" tabindex="0" aria-label="Convoyeur de contrôle qualité. Cliquez sur une roue défectueuse, ou appuyez sur Espace quand elle passe sous la caméra."></canvas>
+      <div class="hud" aria-live="off"><span><b id="qs">0</b><span data-t="hud1">points</span></span><span><b id="qt">45 s</b><span data-t="hud2">restantes</span></span><span><b id="qd">100 %</b><span data-t="hud3">défauts détectés</span></span><span><b id="qx">—</b><span data-t="hud4">série</span></span></div>
+      <canvas id="qc" tabindex="0" data-ta="aria-label:a_qc" aria-label="Convoyeur de contrôle qualité. Cliquez sur une roue défectueuse, ou appuyez sur Espace quand elle passe sous la caméra."></canvas>
       <div class="ov" id="qov">
         <h3>Contrôle qualité</h3>
         <p>Des roues défilent sur le convoyeur. Retirez les roues défectueuses avant l'expédition : cliquez dessus, ou appuyez sur Espace quand elles passent sous la caméra. Vous avez 45 secondes.</p>
@@ -336,7 +344,7 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
       </div>
     </div>
     <div class="leg" id="qleg"></div>
-    <p class="rules">+10 par défaut retiré, avec un bonus de série · −15 par faux rejet · −20 par défaut expédié · +1 par roue conforme expédiée.</p>
+    <p class="rules" data-t="qc_rules">+10 par défaut retiré, avec un bonus de série · −15 par faux rejet · −20 par défaut expédié · +1 par roue conforme expédiée.</p>
   </div>
 
 <style>
@@ -372,13 +380,13 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 </style>
   <div class="apan" id="ap1" role="tabpanel" aria-labelledby="at1" hidden>
-    <p class="rules" style="margin:0 0 16px;font-size:15px">Assemblez un fauteuil roulant sur 4 postes avec un temps takt de 50 s. Sélectionnez une tâche, puis le poste où la placer, ou glissez-la. Une tâche ne peut pas être placée avant celles dont elle dépend.</p>
+    <p class="rules" style="margin:0 0 16px;font-size:15px" data-t="lb_rules">Assemblez un fauteuil roulant sur 4 postes avec un temps takt de 50 s. Sélectionnez une tâche, puis le poste où la placer, ou glissez-la. Une tâche ne peut pas être placée avant celles dont elle dépend.</p>
     <div id="lb"></div>
     <div class="met" id="lm"></div>
     <p id="lv" aria-live="polite"></p>
     <div class="lact">
-      <button class="btn p" id="lsolve" type="button">Laisser l'algorithme résoudre</button>
-      <button class="btn" id="lreset" type="button">Recommencer</button>
+      <button class="btn p" id="lsolve" type="button" data-t="lb_solve">Laisser l'algorithme résoudre</button>
+      <button class="btn" id="lreset" type="button" data-t="lb_reset">Recommencer</button>
     </div>
   </div>
 
@@ -403,11 +411,11 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
 </style>
   <div class="apan" id="ap2" role="tabpanel" aria-labelledby="at2" hidden>
     <div class="term">
-      <div class="bar"><i></i><i></i><i></i><span>visiteur@cv-younes</span></div>
+      <div class="bar"><i></i><i></i><i></i><span data-t="t_bar">visiteur@cv-younes</span></div>
       <div id="tout" aria-live="polite"></div>
-      <form id="tform" autocomplete="off"><label for="tin">visiteur@cv:~$</label><input id="tin" type="text" spellcheck="false" autocapitalize="off" placeholder="tapez aide"></form>
+      <form id="tform" autocomplete="off"><label for="tin" data-t="t_label">visiteur@cv:~$</label><input id="tin" type="text" spellcheck="false" autocapitalize="off" placeholder="tapez aide" data-ta="placeholder:a_tin"></form>
     </div>
-    <div class="sug" id="tsug"><button type="button">aide</button><button type="button">economies</button><button type="button">experience</button><button type="button">competences</button><button type="button">sudo embaucher</button></div>
+    <div class="sug" id="tsug"></div>
   </div>
 </div></section>
 
@@ -421,10 +429,10 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
 .sk li:hover{transform:translateY(-4px);border-color:rgba(255,79,0,.6);box-shadow:0 14px 30px -14px var(--glow)}
 @keyframes pop{from{opacity:0;transform:scale(.92)}}
 </style>
-<section id="competences"><div class="w">
-  <h2 class="rv">Compétences</h2>
-  <p class="lead rv">Filtrez par domaine.</p>
-  <div class="flt rv" id="fl" role="group" aria-label="Filtrer les compétences"></div>
+<section id="competences"><div class="w tx">
+  <h2 class="rv" data-t="s_sk">Compétences</h2>
+  <p class="lead rv" data-t="s_sk_l">Filtrez par domaine.</p>
+  <div class="flt rv" id="fl" role="group" aria-label="Filtrer les compétences" data-ta="aria-label:a_fl"></div>
   <ul class="sk" id="sk"></ul>
 </div></section>
 
@@ -433,19 +441,19 @@ nav .scroll a.on{box-shadow:inset 0 -2px 0 var(--acc)}
 .two .job p{margin:6px 0 0}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="formation" style="padding-top:0"><div class="w">
-  <h2 class="rv">Formation et langues</h2>
+<section id="formation" style="padding-top:0"><div class="w tx">
+  <h2 class="rv" data-t="s_edu">Formation et langues</h2>
   <div class="two">
     <div class="job rv">
-      <h3>Baccalauréat en génie industriel</h3>
-      <div class="meta">Polytechnique Montréal · 2021 – 2025</div>
-      <p>Candidat à la profession d'ingénieur (CPI), Ordre des ingénieurs du Québec. Examen professionnel prévu en 2027.</p>
-      <p class="meta">Projet : centre de distribution alimentaire (2023), plan d'aménagement et flux dans AutoCAD, modèle 3D dans SketchUp et CATIA.</p>
+      <h3 data-t="edu_h">Baccalauréat en génie industriel</h3>
+      <div class="meta" data-t="edu_meta">Polytechnique Montréal · 2021 – 2025</div>
+      <p data-t="edu_p">Candidat à la profession d'ingénieur (CPI), Ordre des ingénieurs du Québec. Examen professionnel prévu en 2027.</p>
+      <p class="meta" data-t="edu_proj">Projet : centre de distribution alimentaire (2023), plan d'aménagement et flux dans AutoCAD, modèle 3D dans SketchUp et CATIA.</p>
     </div>
     <div class="job rv">
-      <h3>Français et anglais</h3>
-      <div class="meta">Maîtrisés à l'écrit et à l'oral</div>
-      <p>Permis de conduire valide.</p>
+      <h3 data-t="lang_h">Français et anglais</h3>
+      <div class="meta" data-t="lang_meta">Maîtrisés à l'écrit et à l'oral</div>
+      <p data-t="lang_p">Permis de conduire valide.</p>
     </div>
   </div>
 </div></section>
@@ -458,11 +466,11 @@ footer .small{margin:40px 0 0;font-size:13px;color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;z-index:50;transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 14px 34px -10px var(--glow);max-width:calc(100% - 32px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
-<footer id="contact" class="band"><div class="w">
-  <h2 class="rv">Parlons de votre prochain projet d'amélioration continue</h2>
+<footer id="contact" class="band"><div class="w tx">
+  <h2 class="rv" data-t="f_h">Parlons de votre prochain projet d'amélioration continue</h2>
   <div class="ct rv"><span>+1 (514) 557-8708</span><span>youneselmatar@gmail.com</span></div>
-  <div class="cta rv"><button class="btn p" type="button" data-copy>Copier mon courriel</button><a class="btn" href="mailto:youneselmatar@gmail.com">Écrire un courriel</a></div>
-  <p class="small">Younes El Matar · Génie industriel · Montréal et environs</p>
+  <div class="cta rv"><button class="btn p" type="button" data-copy data-t="copy">Copier mon courriel</button><a class="btn" href="mailto:youneselmatar@gmail.com" data-t="f_mail">Écrire un courriel</a></div>
+  <p class="small" data-t="f_small">Younes El Matar · Génie industriel · Montréal et environs</p>
 </div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -471,11 +479,82 @@ footer .small{margin:40px 0 0;font-size:13px;color:var(--mute)}
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DOC=document.documentElement;
+let L='fr';
+const loc=()=>L==='en'?'en-CA':'fr-CA',pct=n=>L==='en'?n+'%':n+' %';
+
+/* Traduction anglaise du contenu fixe de la page */
+const EN={
+n1:'Career',n2:'Achievements',n3:'Experience',n4:'Lab',n5:'Skills',n6:'Contact',
+h1:'Younes El Matar, CEP',
+h_t:'Industrial engineering · continuous improvement · manufacturing project management',
+h_p:'From the assembly floor to the executive committee: I lead cost-reduction projects with cross-functional teams and deliver measurable results.',
+h_lic:'Driver’s licence',
+copy:'Copy my email',h_try:'Try the lab',h_pdf:'Résumé (PDF, in French)',
+g_title:'Technical drawing of two meshing gears; the large gear is dimensioned at US$720K, the savings delivered at ABB in 2025 and 2026',
+g_dim:'Ø US$720K',g_cap:'savings delivered at ABB, 2025–2026',g_b:'z = 10 · i = 1.8',
+s_parc:'Career path',s_parc_l:'Click a milestone on the scale, or use the left and right arrow keys.',
+s_real:'Achievements',s_real_l:'Hover over a card to light it up, then click it to flip it over and see the details.',
+l1:'in savings delivered at ABB over two years',
+l2:'productivity on an assembly workstation at Bombardier',
+l3:'change requests tracked in my dashboards',
+l4:'people on the manufacturing team I support',
+l5:'presentations a year to the executive committee',
+l6:'professional exam of the Ordre des ingénieurs du Québec',
+k_more:'Click for details',
+bk1:'<span class="h">Savings at ABB</span><span class="mb"><span class="r"><span>2025</span><span class="tr"><span class="fi" style="width:71.4%"></span></span><b>US$300K</b></span><span class="r"><span>2026</span><span class="tr"><span class="fi" style="width:100%"></span></span><b>US$420K</b></span></span><span class="t"><span class="ac">+40% year over year</span> across the CIP, VE and BCP portfolios: ideation, business cases, then spend tracking until the savings are delivered.</span><span class="k">Click to go back</span>',
+bk2:'<span class="h">Bombardier · 2023–2024</span><span class="t"><span class="ac">5S:</span> standardized workstation storage and tooling.</span><span class="t"><span class="ac">Balancing:</span> workstation rebalanced and assembly sequence fully revised.</span><span class="t"><span class="ac">Measurement:</span> detailed time studies, Kaizen workshops.</span><span class="k">Click to go back</span>',
+bk3:'<span class="h">Change request process</span><span class="mb"><span class="r"><span>PCN</span><span class="tr"><span class="fi" style="width:100%"></span></span><b>207</b></span><span class="r"><span>Reactivations</span><span class="tr"><span class="fi" style="width:50.7%"></span></span><b>105</b></span><span class="r"><span>ECR</span><span class="tr"><span class="fi" style="width:22.2%"></span></span><b>46</b></span></span><span class="t">Review, analysis, approval and implementation with a cross-functional team. Tracking of status, priority and lead time.</span><span class="k">Click to go back</span>',
+bk4:'<span class="h">Production support</span><span class="t">Solving day-to-day roadblocks: process issues and bill of materials (BOM) errors.</span><span class="t">Taking part in other departments’ visual management meetings.</span><span class="k">Click to go back</span>',
+bk5:'<span class="h">Executive reporting</span><span class="t">Every month, a summary of the three portfolios for senior management: progress, budget, savings and delivery risks.</span><span class="t">Business cases and feasibility studies prepared for every project.</span><span class="k">Click to go back</span>',
+bk6:'<span class="h">Education</span><span class="t"><span class="ac">Bachelor of Engineering, Industrial Engineering</span>, Polytechnique Montréal, 2021–2025.</span><span class="t"><span class="ac">CEP</span> (Candidate to the Engineering Profession) with the Ordre des ingénieurs du Québec; professional exam planned for 2027.</span><span class="k">Click to go back</span>',
+s_exp:'Experience',
+s_exp_l:'At ABB, I lead three portfolios with the same cross-functional team: mechanical and electronics engineering, quality, codes and standards, product management and strategic sourcing.',
+abb_meta:'Manufacturing Engineering Specialist and Project Manager · Emergency Lighting division · 2024 – present',
+abb_ul:'<li>Cross-departmental ideation sessions to build the annual roadmap.</li><li>Business cases, feasibility studies, budgeting and spend tracking for every project.</li><li>Monthly portfolio presentations to the executive committee.</li><li>Ownership of the change request process and design of its dashboards.</li><li>Day-to-day support for production and the 13-person manufacturing team.</li>',
+p1l:'Cost reduction',p2l:'Value engineering',p3l:'Business continuity',
+bkp1:'<span class="h">Cost improvement process</span><span class="t">Reducing product cost <span class="ac">without changing the design</span> or architecture: processes, purchasing, components, standards.</span><span class="k">Click to go back</span>',
+bkp2:'<span class="h">Value engineering</span><span class="t">Projects of <span class="ac">5 to 15 months</span>, up to a complete product redesign, for a larger impact on annual savings.</span><span class="k">Click to go back</span>',
+bkp3:'<span class="h">Business continuity plan</span><span class="t">Alternative solutions and designs for <span class="ac">end-of-life components</span>, to keep products on the market.</span><span class="k">Click to go back</span>',
+bomb_meta:'Continuous Improvement and Project Management Intern · 2023 – 2024',
+bomb_ul:'<li><b>+15% productivity</b> on an assembly workstation: 5S, standardized tooling, line balancing and a revised sequence.</li><li>Detailed time studies to support workstation balancing.</li><li>Kaizen events and problem-solving workshops with production.</li>',
+ct_meta:'Supervisor · 2022 – 2024',
+ct_ul:'<li>Staff training and supervision.</li><li>Task assignment, quality of work and customer service.</li>',
+s_lab:'Lab',
+s_lab_l:'Three small tools built in plain JavaScript, with no libraries, around my field: quality inspection, line balancing and a terminal.',
+tab1:'Quality inspection',tab2:'Line balancing',tab3:'Terminal',
+hud1:'points',hud2:'left',hud3:'defects caught',hud4:'streak',
+qc_rules:'+10 per defect removed, plus a streak bonus · −15 per false reject · −20 per escaped defect · +1 per conforming wheel shipped.',
+lb_rules:'Assemble a wheelchair across 4 workstations with a 50 s takt time. Select a task, then the station to place it in, or drag it there. A task cannot be placed ahead of the tasks it depends on.',
+lb_solve:'Let the algorithm solve it',lb_reset:'Start over',
+t_bar:'visitor@cv-younes',t_label:'visitor@cv:~$',
+s_sk:'Skills',s_sk_l:'Filter by area.',
+s_edu:'Education and languages',
+edu_h:'Bachelor of Engineering, Industrial Engineering',edu_meta:'Polytechnique Montréal · 2021 – 2025',
+edu_p:'Candidate to the Engineering Profession (CEP), Ordre des ingénieurs du Québec. Professional exam planned for 2027.',
+edu_proj:'Project: food distribution centre (2023), with the facility layout and material flows in AutoCAD and a 3D model in SketchUp and CATIA.',
+lang_h:'French and English',lang_meta:'Fluent, written and spoken',lang_p:'Valid driver’s licence.',
+f_h:'Let’s talk about your next continuous improvement project',f_mail:'Send an email',f_small:'Younes El Matar · Industrial engineering · Montréal area',
+a_qc:'Quality inspection conveyor. Click a defective wheel, or press Space when it passes under the camera.',a_tabs:'Lab tools',a_fl:'Filter skills',a_tin:'type help'
+};
+
+/* Textes générés par le script, dans les deux langues */
+const X={
+fr:{copied:'Courriel copié : ',mail:'Mon courriel : ',today:"Aujourd'hui",scLab:'Parcours, de 2021 à 2027',all:'Tout',
+ qc:{inl:'Entrée',cam:'Caméra',shp:'Expédition',fr:'−15 faux rejet',esc:'−20 défaut expédié',ih:'Contrôle qualité',ip:"Des roues défilent sur le convoyeur. Retirez les roues défectueuses avant l'expédition : cliquez dessus, ou appuyez sur Espace quand elles passent sous la caméra. Vous avez 45 secondes.",ib:'Commencer le quart',rec:'Nouveau record',endh:'Fin du quart',pts:'points',det:'défauts détectés',frj:'faux rejets',ok:'roues conformes expédiées',best:'Meilleur score sur cet appareil : ',again:'Rejouer',ph:'Quart en pause',cs:'Score actuel : ',res:'Reprendre',leg:['Conforme','Rayons manquants','Roue voilée','Moyeu absent','Jante fissurée']},
+ lb:{pool:'Tâches à placer',done:'Toutes les tâches sont placées.',st:'Poste',after:'après',cyc:'temps de cycle (takt 50 s)',eff:'efficacité de la ligne',con:n=>`contrainte${n>1?'s':''} non respectée${n>1?'s':''}`,must:(a,b)=>`${a} doit venir après ${b}`,won:e=>`Ligne équilibrée : ${e} % d'efficacité${e===95?", l'optimum pour 4 postes.":'.'}`,over:'Un poste dépasse le takt de 50 s : déplacez une tâche.',sel:s=>`${s} sélectionnée : choisissez un poste.`,idle:'Sélectionnez une tâche, puis un poste.',solve:(c,ms,bc,e)=>`Recherche exhaustive : ${c} combinaisons testées en ${ms} ms. Temps de cycle optimal : ${bc} s, efficacité ${e} %.`},
+ tm:{prompt:'visiteur@cv:~$',intro:['CV de Younes El Matar · terminal interactif','Tapez aide, ou touchez une commande ci-dessous.'],help:'Commandes disponibles : tapez ou cliquez le mot en orange.',helpName:'aide',sug:['aide','economies','experience','competences','sudo embaucher'],deny:'Permission refusée. Essayez : sudo embaucher',nf:x=>`Commande introuvable : ${x}.`,dym:y=>` Vouliez-vous dire ${y} ?`,th:' Tapez aide.',lang:'Langue : français.',game:'Lancement du contrôle qualité…',sudo:['[sudo] vérification du profil… ok','Accès accordé.','Prochaine étape : un appel avec Younes au +1 (514) 557-8708.']}},
+en:{copied:'Email copied: ',mail:'My email: ',today:'Today',scLab:'Career path, 2021 to 2027',all:'All',
+ qc:{inl:'Infeed',cam:'Camera',shp:'Shipping',fr:'−15 false reject',esc:'−20 escaped defect',ih:'Quality inspection',ip:'Wheels move down the conveyor. Remove the defective ones before they ship: click them, or press Space as they pass under the camera. You have 45 seconds.',ib:'Start the shift',rec:'New record',endh:'End of shift',pts:'points',det:'defects caught',frj:'false rejects',ok:'conforming wheels shipped',best:'Best score on this device: ',again:'Play again',ph:'Shift paused',cs:'Current score: ',res:'Resume',leg:['Conforming','Missing spokes','Bent wheel','Missing hub','Cracked rim']},
+ lb:{pool:'Tasks to assign',done:'All tasks are assigned.',st:'Station',after:'after',cyc:'cycle time (takt 50 s)',eff:'line efficiency',con:n=>`constraint${n===1?'':'s'} violated`,must:(a,b)=>`${a} must come after ${b}`,won:e=>`Line balanced: ${e}% efficiency${e===95?', the optimum for 4 stations.':'.'}`,over:'A station exceeds the 50 s takt time: move a task.',sel:s=>`${s} selected: choose a station.`,idle:'Select a task, then a station.',solve:(c,ms,bc,e)=>`Exhaustive search: ${c} combinations tested in ${ms} ms. Optimal cycle time: ${bc} s, efficiency ${e}%.`},
+ tm:{prompt:'visitor@cv:~$',intro:['Younes El Matar’s résumé · interactive terminal','Type help, or tap a command below.'],help:'Available commands: type or click the word in orange.',helpName:'help',sug:['help','savings','experience','skills','sudo hire'],deny:'Permission denied. Try: sudo hire',nf:x=>`Command not found: ${x}.`,dym:y=>` Did you mean ${y}?`,th:' Type help.',lang:'Language: English.',game:'Starting the quality inspection…',sudo:['[sudo] checking profile… ok','Access granted.','Next step: a call with Younes at +1 (514) 557-8708.']}}
+};
+const tx=k=>X[L][k];
 
 /* Toast et copie du courriel */
 const MAIL='youneselmatar@gmail.com',toastEl=$('toast');let toastT=0;
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2800)};
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MAIL);toast('Courriel copié : '+MAIL)}catch(e){toast('Mon courriel : '+MAIL)}}));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MAIL);toast(tx('copied')+MAIL)}catch(e){toast(tx('mail')+MAIL)}}));
 fetch('CV-Younes-El-Matar.pdf',{method:'HEAD'}).then(r=>{if(r.ok)$('pdf').hidden=false}).catch(()=>{});
 
 /* Barre de progression, navigation, engrenages */
@@ -491,9 +570,10 @@ const gearLoop=ts=>{const dt=glast?Math.min(.05,(ts-glast)/1000):0;glast=ts;gv+=
 if(!RM){const heroObs=new IntersectionObserver(es=>{gOn=es[0].isIntersecting});heroObs.observe($('top'));gsvg.addEventListener('pointerenter',()=>gtv=60);gsvg.addEventListener('pointerleave',()=>gtv=6);requestAnimationFrame(gearLoop)}
 
 /* Apparitions et compteurs */
+const fmtN=(el,v)=>L==='en'?(el.dataset.ep??el.dataset.pre??'')+v+(el.dataset.es??el.dataset.suf??''):(el.dataset.pre||'')+v+(el.dataset.suf||'');
 const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{rootMargin:'0px 0px 12% 0px'});
 if(!RM)document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
-const cuObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cuObs.unobserve(e.target);const el=e.target,to=+el.dataset.n,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1300),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=pre+v+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+const cuObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cuObs.unobserve(e.target);const el=e.target,to=+el.dataset.n,t0=performance.now();el._a=1;const step=t=>{const k=Math.min(1,(t-t0)/1300);el.textContent=fmtN(el,Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step);else el._a=0};requestAnimationFrame(step)}),{threshold:.6});
 if(!RM)document.querySelectorAll('[data-n]').forEach(el=>cuObs.observe(el));
 
 /* Cartes flottantes : lumière, inclinaison, retournement */
@@ -505,41 +585,37 @@ document.querySelectorAll('.cd').forEach(c=>{
 
 /* Parcours */
 const steps=[
- {y:2021.04,l:'Polytechnique',w:'Janvier 2021',t:'Arrivée à Polytechnique Montréal',p:"Début du baccalauréat en génie industriel : gestion de projet, simulation (Arena, AnyLogic), conception (CATIA, SolidWorks, AutoCAD)."},
- {y:2022.5,l:'Canadian Tire',w:'2022 – 2024',t:'Superviseur, Canadian Tire',p:"Premières responsabilités de gestion : former le personnel, répartir les tâches et garantir la qualité du service."},
- {y:2023.4,l:'Bombardier',w:'2023 – 2024',t:'Stagiaire en amélioration continue, Bombardier',p:"+15 % de productivité sur un poste d'assemblage grâce au 5S, à la standardisation des outillages et au balancement de la séquence."},
- {y:2024.5,l:'ABB',w:"2024 – aujourd'hui",t:'Spécialiste en ingénierie manufacturière, ABB',p:"Pilotage des portefeuilles CIP, VE et BCP et du processus de demandes de changement. 300 k$ US d'économies en 2025, 420 k$ US en 2026."},
- {y:2025.95,l:'Diplôme',w:'Décembre 2025',t:'Baccalauréat en génie industriel',p:"Diplôme de Polytechnique Montréal, puis inscription à l'Ordre des ingénieurs du Québec comme CPI."},
- {y:2027.2,l:'Examen OIQ',w:'2027',t:"Examen professionnel de l'OIQ",p:"Étape prévue en 2027 pour obtenir le titre d'ingénieur.",f:1}];
+ {y:2021.04,fr:{l:'Polytechnique',w:'Janvier 2021',t:'Arrivée à Polytechnique Montréal',p:"Début du baccalauréat en génie industriel : gestion de projet, simulation (Arena, AnyLogic), conception (CATIA, SolidWorks, AutoCAD)."},en:{l:'Polytechnique',w:'January 2021',t:'Start at Polytechnique Montréal',p:'Began the bachelor’s degree in industrial engineering: project management, simulation (Arena, AnyLogic) and design (CATIA, SolidWorks, AutoCAD).'}},
+ {y:2022.5,fr:{l:'Canadian Tire',w:'2022 – 2024',t:'Superviseur, Canadian Tire',p:"Premières responsabilités de gestion : former le personnel, répartir les tâches et garantir la qualité du service."},en:{l:'Canadian Tire',w:'2022 – 2024',t:'Supervisor, Canadian Tire',p:'First management responsibilities: training staff, assigning tasks and ensuring service quality.'}},
+ {y:2023.4,fr:{l:'Bombardier',w:'2023 – 2024',t:'Stagiaire en amélioration continue, Bombardier',p:"+15 % de productivité sur un poste d'assemblage grâce au 5S, à la standardisation des outillages et au balancement de la séquence."},en:{l:'Bombardier',w:'2023 – 2024',t:'Continuous Improvement Intern, Bombardier',p:'+15% productivity on an assembly workstation through 5S, standardized tooling and a rebalanced assembly sequence.'}},
+ {y:2024.5,fr:{l:'ABB',w:"2024 – aujourd'hui",t:'Spécialiste en ingénierie manufacturière, ABB',p:"Pilotage des portefeuilles CIP, VE et BCP et du processus de demandes de changement. 300 k$ US d'économies en 2025, 420 k$ US en 2026."},en:{l:'ABB',w:'2024 – present',t:'Manufacturing Engineering Specialist, ABB',p:'Leading the CIP, VE and BCP portfolios and the change request process. US$300K in savings in 2025, US$420K in 2026.'}},
+ {y:2025.95,fr:{l:'Diplôme',w:'Décembre 2025',t:'Baccalauréat en génie industriel',p:"Diplôme de Polytechnique Montréal, puis inscription à l'Ordre des ingénieurs du Québec comme CPI."},en:{l:'Degree',w:'December 2025',t:'Bachelor of Engineering, Industrial Engineering',p:'Graduated from Polytechnique Montréal, then registered with the Ordre des ingénieurs du Québec as a CEP.'}},
+ {y:2027.2,f:1,fr:{l:'Examen OIQ',w:'2027',t:"Examen professionnel de l'OIQ",p:"Étape prévue en 2027 pour obtenir le titre d'ingénieur."},en:{l:'OIQ exam',w:'2027',t:'OIQ professional exam',p:'Planned for 2027, to earn the title of engineer (Eng.).'}}];
 const Y0=2020.75,Y1=2027.6,pos=y=>(y-Y0)/(Y1-Y0)*100,NOW=2026.96;
-const sc=$('sc'),rd=$('rd');
-let sh=`<div class="rule"></div><div class="fill" style="width:${pos(NOW)}%"></div><div class="now" style="left:${pos(NOW)}%"></div><div class="nl" style="left:${pos(NOW)}%">Aujourd'hui</div>`;
-for(let y=2021;y<=2027;y++)sh+=`<div class="tick" style="left:${pos(y)}%"></div><div class="yr" style="left:${pos(y)}%">${y}</div>`;
-sh+=steps.map((s,i)=>`<button class="mk${s.f?' f':''}" style="left:${pos(s.y)}%" aria-pressed="false" aria-label="${s.t}"><b>${s.l}</b><i></i></button>`).join('');
-sc.innerHTML=sh;
-const mks=[...sc.querySelectorAll('.mk')];let cur=3;
-const show=(i,anim)=>{cur=i;mks.forEach((m,j)=>m.setAttribute('aria-pressed',j===i));const s=steps[i];rd.innerHTML=`<div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.p}</p>`;if(anim){rd.classList.remove('fx');void rd.offsetWidth;rd.classList.add('fx')}};
-mks.forEach((m,i)=>m.addEventListener('click',()=>show(i,1)));
+const sc=$('sc'),rd=$('rd');let mks=[],cur=3;
+const show=(i,anim)=>{cur=i;mks.forEach((m,j)=>m.setAttribute('aria-pressed',j===i));const s=steps[i][L];rd.innerHTML=`<div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.p}</p>`;if(anim){rd.classList.remove('fx');void rd.offsetWidth;rd.classList.add('fx')}};
+const renderScale=()=>{let h=`<div class="rule"></div><div class="fill" style="width:${pos(NOW)}%"></div><div class="now" style="left:${pos(NOW)}%"></div><div class="nl" style="left:${pos(NOW)}%">${tx('today')}</div>`;
+ for(let y=2021;y<=2027;y++)h+=`<div class="tick" style="left:${pos(y)}%"></div><div class="yr" style="left:${pos(y)}%">${y}</div>`;
+ h+=steps.map((s,i)=>`<button class="mk${s.f?' f':''}" style="left:${pos(s.y)}%" aria-pressed="${i===cur}" aria-label="${s[L].t}"><b>${s[L].l}</b><i></i></button>`).join('');
+ sc.innerHTML=h;sc.setAttribute('aria-label',tx('scLab'));mks=[...sc.querySelectorAll('.mk')];mks.forEach((m,i)=>m.addEventListener('click',()=>show(i,1)))};
 sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=Math.max(0,Math.min(steps.length-1,cur+(e.key==='ArrowRight'?1:-1)));show(n,1);mks[n].focus()}});
-show(3);
 
 /* Compétences */
-const cats={lean:'Lean',proj:'Gestion de projets',manu:'Ingénierie manufacturière',lead:'Leadership',outil:'Outils et logiciels'};
-const sk=[['5S','lean'],['Kaizen','lean'],['Travail standardisé','lean'],['Études de temps','lean'],['Balancement de postes','lean'],['Résolution de problèmes','lean'],
- ['Analyses de rentabilité','proj'],['Études de faisabilité','proj'],['Suivi budgétaire','proj'],['Feuilles de route','proj'],['Stage-gate','proj'],['Gantt','proj'],['Reddition de comptes à la direction','proj'],
- ['Réduction des coûts','manu'],['Ingénierie de la valeur','manu'],["Changements d'ingénierie (ECR, PCN)",'manu'],["Gestion de l'obsolescence",'manu'],['Nomenclatures (BOM)','manu'],
- ['Équipes multidisciplinaires','lead'],["Animation d'idéation",'lead'],['Gestion du changement','lead'],['Négociation','lead'],
- ['SolidWorks','outil'],['AutoCAD','outil'],['CATIA','outil'],['Onshape','outil'],['SketchUp','outil'],['Arena','outil'],['AnyLogic','outil'],['SAP (ERP)','outil'],['Power BI','outil'],['Python','outil'],['VBA','outil'],['SQL','outil'],['HTML','outil'],['Excel','outil'],['Access','outil'],['Visio','outil'],['MS Project','outil'],['Planner','outil'],['Wrike','outil']];
-const fl=$('fl'),skl=$('sk');
-fl.innerHTML=['tout',...Object.keys(cats)].map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${k==='tout'?'Tout':cats[k]}</button>`).join('');
-const fb=[...fl.children];
-const filt=k=>{fb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));skl.innerHTML=sk.filter(s=>k==='tout'||s[1]===k).map((s,i)=>`<li style="--i:${i}">${s[0]}</li>`).join('')};
-fb.forEach(b=>b.addEventListener('click',()=>filt(b.dataset.k)));filt('tout');
+const cats={lean:{fr:'Lean',en:'Lean'},proj:{fr:'Gestion de projets',en:'Project management'},manu:{fr:'Ingénierie manufacturière',en:'Manufacturing engineering'},lead:{fr:'Leadership',en:'Leadership'},outil:{fr:'Outils et logiciels',en:'Tools and software'}};
+const sk=[['5S','5S','lean'],['Kaizen','Kaizen','lean'],['Travail standardisé','Standardized work','lean'],['Études de temps','Time studies','lean'],['Balancement de postes','Line balancing','lean'],['Résolution de problèmes','Problem solving','lean'],
+ ['Analyses de rentabilité','Business cases','proj'],['Études de faisabilité','Feasibility studies','proj'],['Suivi budgétaire','Budget tracking','proj'],['Feuilles de route','Roadmaps','proj'],['Stage-gate','Stage-gate','proj'],['Gantt','Gantt charts','proj'],['Reddition de comptes à la direction','Executive reporting','proj'],
+ ['Réduction des coûts','Cost reduction','manu'],['Ingénierie de la valeur','Value engineering','manu'],["Changements d'ingénierie (ECR, PCN)",'Engineering changes (ECR, PCN)','manu'],["Gestion de l'obsolescence",'Obsolescence management','manu'],['Nomenclatures (BOM)','Bills of materials (BOM)','manu'],
+ ['Équipes multidisciplinaires','Cross-functional teams','lead'],["Animation d'idéation",'Ideation facilitation','lead'],['Gestion du changement','Change management','lead'],['Négociation','Negotiation','lead'],
+ ...['SolidWorks','AutoCAD','CATIA','Onshape','SketchUp','Arena','AnyLogic','SAP (ERP)','Power BI','Python','VBA','SQL','HTML','Excel','Access','Visio','MS Project','Planner','Wrike'].map(n=>[n,n,'outil'])];
+const fl=$('fl'),skl=$('sk');let curF='tout';
+const renderFilters=()=>{fl.innerHTML=['tout',...Object.keys(cats)].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===curF}">${k==='tout'?tx('all'):cats[k][L]}</button>`).join('')};
+const filt=k=>{curF=k;fl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));skl.innerHTML=sk.filter(s=>k==='tout'||s[2]===k).map((s,i)=>`<li style="--i:${i}">${L==='en'?s[1]:s[0]}</li>`).join('')};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)filt(b.dataset.k)});
 
 /* Mini-jeu : contrôle qualité */
 const C={bg:'#1b1d20',ink:'#ececee',mute:'#9a9da3',belt:'#26282c',str:'#34373c',tire:'#4a4d53',acc:'#ff4f00'};
-const cv=$('qc'),cx=cv.getContext('2d'),qov=$('qov'),DUR=45;
-let W=600,H=280,parts=[],fx=[],run=false,paused=false,demo=true,t=0,spawnIn=0,belt=0,last=0,score=0,combo=0,st={c:0,e:0,f:0,o:0};
+const cv=$('qc'),cx=cv.getContext('2d'),qov=$('qov'),qleg=$('qleg'),DUR=45;
+let W=600,H=280,parts=[],fx=[],run=false,paused=false,demo=true,t=0,spawnIn=0,belt=0,last=0,score=0,combo=0,st={c:0,e:0,f:0,o:0},ovS='intro',ovD=null;
 const R=()=>W<520?20:28,beltY=()=>H*.52,insX=()=>W*.7,speed=()=>(W<520?70:100)+t*(W<520?2.6:3.6);
 const wheel=(g,x,y,r,rot,type,a)=>{g.save();g.globalAlpha=a;g.translate(x,y);if(type===2)g.scale(1,.72);g.rotate(rot);
  g.lineWidth=Math.max(3,r*.2);g.strokeStyle=C.tire;g.beginPath();g.arc(0,0,r*.88,0,7);g.stroke();
@@ -549,7 +625,7 @@ const wheel=(g,x,y,r,rot,type,a)=>{g.save();g.globalAlpha=a;g.translate(x,y);if(
  g.beginPath();g.arc(0,0,r*.2,0,7);if(type===3){g.fillStyle=C.bg;g.fill();g.strokeStyle=C.mute;g.lineWidth=1.5;g.stroke()}else{g.fillStyle=C.acc;g.fill()}
  g.restore()};
 const pop=(x,y,m,c)=>fx.push({x,y,m,c,l:1.1});
-const draw=()=>{const g=cx,by=beltY(),r=R(),bt=by+r+2,ix=insX();
+const draw=()=>{const q=X[L].qc,g=cx,by=beltY(),r=R(),bt=by+r+2,ix=insX();
  g.fillStyle=C.bg;g.fillRect(0,0,W,H);
  const gr=g.createLinearGradient(0,30,0,by+r);gr.addColorStop(0,'rgba(255,79,0,.32)');gr.addColorStop(1,'rgba(255,79,0,0)');
  g.fillStyle=gr;g.beginPath();g.moveTo(ix-8,30);g.lineTo(ix+8,30);g.lineTo(ix+r*1.8,by+r);g.lineTo(ix-r*1.8,by+r);g.closePath();g.fill();
@@ -557,85 +633,89 @@ const draw=()=>{const g=cx,by=beltY(),r=R(),bt=by+r+2,ix=insX();
  g.fillStyle=C.belt;g.fillRect(0,bt,W,16);g.strokeStyle=C.str;g.lineWidth=2;const off=belt%28;
  for(let x=-28+off;x<W+28;x+=28){g.beginPath();g.moveTo(x,bt+3);g.lineTo(x+9,bt+13);g.stroke()}
  g.fillStyle=C.str;for(let x=20;x<W;x+=64){g.beginPath();g.arc(x,bt+26,6,0,7);g.fill()}
- g.font='13px Geist, system-ui, sans-serif';g.fillStyle=C.mute;g.textAlign='left';g.fillText('Entrée',12,bt+52);if(W>=520){g.textAlign='center';g.fillText('Caméra',ix,bt+52)}g.textAlign='right';g.fillText('Expédition',W-12,bt+52);
+ g.font='13px Geist, system-ui, sans-serif';g.fillStyle=C.mute;g.textAlign='left';g.fillText(q.inl,12,bt+52);if(W>=520){g.textAlign='center';g.fillText(q.cam,ix,bt+52)}g.textAlign='right';g.fillText(q.shp,W-12,bt+52);
  if(demo){[[.16,0],[.42,1],[.86,0]].forEach(([f,ty],i)=>wheel(g,W*f,by,r,i+.4,ty,1))}
  for(const p of parts)wheel(g,p.x,p.s==='b'?by:p.y,p.r,p.rot,p.type,p.a);
  g.font='600 14px Geist, system-ui, sans-serif';g.textAlign='center';
  for(const f of fx){g.globalAlpha=Math.max(0,Math.min(1,f.l*1.4));g.fillStyle=f.c;g.fillText(f.m,f.x,f.y)}g.globalAlpha=1};
 const qsize=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const d=Math.min(2,devicePixelRatio||1);W=w;H=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cx.setTransform(d,0,0,d,0,0);draw()};
 const qro=new ResizeObserver(qsize);qro.observe(cv);
-const hud=()=>{const tot=st.c+st.e;$('qs').textContent=score;$('qt').textContent=Math.max(0,Math.ceil(DUR-t))+' s';$('qd').textContent=(tot?Math.round(st.c/tot*100):100)+' %';$('qx').textContent=combo>1?'×'+combo:'—'};
+const hud=()=>{const tot=st.c+st.e;$('qs').textContent=score;$('qt').textContent=Math.max(0,Math.ceil(DUR-t))+' s';$('qd').textContent=pct(tot?Math.round(st.c/tot*100):100);$('qx').textContent=combo>1?'×'+combo:'—'};
 const reject=p=>{p.s='o';p.y=beltY();p.vy=-280;const y=beltY()-p.r-16;
  if(p.type){st.c++;combo++;const gain=10+Math.min(combo-1,5)*2;score+=gain;pop(p.x,y,'+'+gain+(combo>1?' ×'+combo:''),C.ink)}
- else{st.f++;combo=0;score-=15;pop(p.x,y,'−15 faux rejet',C.acc)}};
+ else{st.f++;combo=0;score-=15;pop(p.x,y,X[L].qc.fr,C.acc)}};
+const ovRender=()=>{if(ovS==='none'){qov.hidden=true;return}const q=X[L].qc;let h='';
+ if(ovS==='intro')h=`<h3>${q.ih}</h3><p>${q.ip}</p><button class="btn p" id="qb" type="button">${q.ib}</button>`;
+ else if(ovS==='end'){const d=ovD;h=`<h3>${d.rec?q.rec:q.endh}</h3><div class="res"><div><b>${d.score}</b><span>${q.pts}</span></div><div><b>${pct(d.det)}</b><span>${q.det}</span></div><div><b>${d.f}</b><span>${q.frj}</span></div><div><b>${d.o}</b><span>${q.ok}</span></div></div><p>${q.best}${d.best}</p><button class="btn p" id="qb" type="button">${q.again}</button>`}
+ else h=`<h3>${q.ph}</h3><p>${q.cs}${score}</p><button class="btn p" id="qb" type="button">${q.res}</button>`;
+ qov.innerHTML=h;qov.hidden=false;$('qb').addEventListener('click',ovS==='pause'?resume:start)};
 const end=()=>{run=false;const tot=st.c+st.e,det=tot?Math.round(st.c/tot*100):100;let best=+store.get('cv-qc-best')||0;const rec=score>best&&score>0;if(rec){best=score;store.set('cv-qc-best',String(score))}
- qov.innerHTML=`<h3>${rec?'Nouveau record':'Fin du quart'}</h3><div class="res"><div><b>${score}</b><span>points</span></div><div><b>${det} %</b><span>défauts détectés</span></div><div><b>${st.f}</b><span>faux rejets</span></div><div><b>${st.o}</b><span>roues conformes expédiées</span></div></div><p>Meilleur score sur cet appareil : ${best}</p><button class="btn p" id="qgo2" type="button">Rejouer</button>`;
- qov.hidden=false;$('qgo2').addEventListener('click',start)};
+ ovD={rec,score,det,f:st.f,o:st.o,best};ovS='end';ovRender()};
 const upd=dt=>{t+=dt;const v=speed();belt+=v*dt;spawnIn-=dt;
  if(spawnIn<=0){const def=Math.random()<.33;parts.push({x:-R(),r:R(),type:def?1+Math.floor(Math.random()*4):0,rot:Math.random()*6,s:'b',y:0,vy:0,a:1});spawnIn=Math.max(.48,1.25-t*.017)*(.75+Math.random()*.5)}
- for(const p of parts){if(p.s==='b'){p.x+=v*dt;p.rot+=v*dt/p.r;if(p.x-p.r>W){p.s='x';if(p.type){st.e++;combo=0;score-=20;pop(W-70,beltY()-p.r-16,'−20 défaut expédié',C.acc)}else{st.o++;score+=1}}}
+ for(const p of parts){if(p.s==='b'){p.x+=v*dt;p.rot+=v*dt/p.r;if(p.x-p.r>W){p.s='x';if(p.type){st.e++;combo=0;score-=20;pop(W-70,beltY()-p.r-16,X[L].qc.esc,C.acc)}else{st.o++;score+=1}}}
   else if(p.s==='o'){p.vy+=900*dt;p.y+=p.vy*dt;p.x+=30*dt;p.a-=dt*1.5;if(p.a<=0)p.s='x'}}
  parts=parts.filter(p=>p.s!=='x');for(const f of fx){f.y-=32*dt;f.l-=dt}fx=fx.filter(f=>f.l>0);
  if(t>=DUR)end()};
 const loop=ts=>{if(!run||paused){last=0;return}const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;upd(dt);draw();hud();if(run&&!paused)requestAnimationFrame(loop)};
-const start=()=>{parts=[];fx=[];t=0;spawnIn=.2;score=0;combo=0;st={c:0,e:0,f:0,o:0};demo=false;run=true;paused=false;last=0;qov.hidden=true;hud();cv.focus({preventScroll:true});requestAnimationFrame(loop)};
-const qcPause=()=>{if(!run||paused)return;paused=true;qov.innerHTML=`<h3>Quart en pause</h3><p>Score actuel : ${score}</p><button class="btn p" id="qres" type="button">Reprendre</button>`;qov.hidden=false;$('qres').addEventListener('click',()=>{paused=false;qov.hidden=true;last=0;cv.focus({preventScroll:true});requestAnimationFrame(loop)})};
-$('qgo').addEventListener('click',start);
+const start=()=>{parts=[];fx=[];t=0;spawnIn=.2;score=0;combo=0;st={c:0,e:0,f:0,o:0};demo=false;run=true;paused=false;last=0;ovS='none';ovRender();hud();cv.focus({preventScroll:true});requestAnimationFrame(loop)};
+const resume=()=>{paused=false;ovS='none';ovRender();last=0;cv.focus({preventScroll:true});requestAnimationFrame(loop)};
+const qcPause=()=>{if(!run||paused)return;paused=true;ovS='pause';ovRender()};
 cv.addEventListener('pointerdown',e=>{if(!run||paused)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;for(const p of parts){if(p.s!=='b')continue;const d=Math.hypot(p.x-x,beltY()-y);if(d<p.r+12&&d<bd){bd=d;best=p}}if(best)reject(best)});
-cv.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!run){if(qov.hidden||!paused)start();return}if(paused)return;const ix=insX();let best=null,bd=1e9;for(const p of parts){if(p.s!=='b')continue;const d=Math.abs(p.x-ix);if(d<p.r*1.8&&d<bd){bd=d;best=p}}if(best)reject(best)}else if(e.key==='Escape')qcPause()});
+cv.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!run){start();return}if(paused)return;const ix=insX();let best=null,bd=1e9;for(const p of parts){if(p.s!=='b')continue;const d=Math.abs(p.x-ix);if(d<p.r*1.8&&d<bd){bd=d;best=p}}if(best)reject(best)}else if(e.key==='Escape')qcPause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)qcPause()});
-const qleg=$('qleg');
-[['Conforme',0],['Rayons manquants',1],['Roue voilée',2],['Moyeu absent',3],['Jante fissurée',4]].forEach(([n,ty])=>{const s=document.createElement('span'),c=document.createElement('canvas'),g=c.getContext('2d');c.width=80;c.height=80;g.scale(2,2);wheel(g,20,20,17,.3,ty,1);s.appendChild(c);s.appendChild(document.createTextNode(n));qleg.appendChild(s)});
+const legT=[];
+[0,1,2,3,4].forEach(ty=>{const s=document.createElement('span'),c=document.createElement('canvas'),g=c.getContext('2d'),n=document.createElement('span');c.width=80;c.height=80;g.scale(2,2);wheel(g,20,20,17,.3,ty,1);s.append(c,n);qleg.appendChild(s);legT.push(n)});
+const renderLegend=()=>legT.forEach((n,i)=>n.textContent=X[L].qc.leg[i]);
 
 /* Mini-jeu : balancement de ligne */
 const TK=50,NS=4,SC=80;
 const tasks=[
- {id:'T1',n:'Préparer le cadre',t:25,p:[]},
- {id:'T2',n:"Poser l'axe arrière",t:20,p:['T1']},
- {id:'T3',n:'Monter les roulettes avant',t:30,p:['T1']},
- {id:'T4',n:'Monter les roues arrière',t:35,p:['T2']},
- {id:'T5',n:'Installer le siège',t:25,p:['T1']},
- {id:'T6',n:'Installer le dossier',t:20,p:['T5']},
- {id:'T7',n:'Régler les freins',t:15,p:['T4']},
- {id:'T8',n:'Contrôle final',t:20,p:['T3','T6','T7']}];
+ {id:'T1',t:25,p:[],fr:'Préparer le cadre',en:'Prepare the frame'},
+ {id:'T2',t:20,p:['T1'],fr:"Poser l'axe arrière",en:'Install the rear axle'},
+ {id:'T3',t:30,p:['T1'],fr:'Monter les roulettes avant',en:'Mount the front casters'},
+ {id:'T4',t:35,p:['T2'],fr:'Monter les roues arrière',en:'Mount the rear wheels'},
+ {id:'T5',t:25,p:['T1'],fr:'Installer le siège',en:'Install the seat'},
+ {id:'T6',t:20,p:['T5'],fr:'Installer le dossier',en:'Install the backrest'},
+ {id:'T7',t:15,p:['T4'],fr:'Régler les freins',en:'Adjust the wheel locks'},
+ {id:'T8',t:20,p:['T3','T6','T7'],fr:'Contrôle final',en:'Final inspection'}];
 const SUM=tasks.reduce((a,k)=>a+k.t,0);
-const asg={};let sel=null,fk=null,lbWon=false,lmsg='';
+const asg={};let sel=null,fk=null,lbWon=false,lsol=null;
 const lb=$('lb');
 const burst=el=>{if(RM)return;const r=el.getBoundingClientRect();for(let i=0;i<30;i++){const s=document.createElement('i'),a=Math.random()*Math.PI*2,d=90+Math.random()*170;s.className='cf';s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+Math.min(r.height/2,240))+'px';s.style.setProperty('--x',(Math.cos(a)*d).toFixed(0)+'px');s.style.setProperty('--y',(Math.sin(a)*d-70).toFixed(0)+'px');s.style.background=i%3?C.acc:C.ink;document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}};
-const lbRender=()=>{
+const lbRender=()=>{const m=X[L].lb;
  const load=new Array(NS).fill(0);tasks.forEach(k=>{if(asg[k.id]>=0)load[asg[k.id]]+=k.t});
- const chip=k=>`<button type="button" class="tk${sel===k.id?' sel':''}" draggable="true" data-id="${k.id}" aria-pressed="${sel===k.id}"><b>${k.id}</b>${k.n}<span>${k.t} s${k.p.length?' · après '+k.p.join(', '):''}</span></button>`;
+ const chip=k=>`<button type="button" class="tk${sel===k.id?' sel':''}" draggable="true" data-id="${k.id}" aria-pressed="${sel===k.id}"><b>${k.id}</b>${k[L]}<span>${k.t} s${k.p.length?' · '+m.after+' '+k.p.join(', '):''}</span></button>`;
  const pool=tasks.filter(k=>asg[k.id]<0);
- let h=`<div class="zone" data-z="-1"><button type="button" class="zh">Tâches à placer <span>${pool.length}</span></button><div class="zc">${pool.map(chip).join('')||'<p class="em">Toutes les tâches sont placées.</p>'}</div></div><div class="sts">`;
- for(let s=0;s<NS;s++){const L=load[s];h+=`<div class="zone${L>TK?' over':L>0?' ok':''}" data-z="${s}"><button type="button" class="zh">Poste ${s+1} <span>${L} s / ${TK} s</span></button><div class="lbar"><i style="width:${Math.min(100,L/SC*100)}%"></i><em style="left:${TK/SC*100}%"></em></div><div class="zc">${tasks.filter(k=>asg[k.id]===s).map(chip).join('')}</div></div>`}
+ let h=`<div class="zone" data-z="-1"><button type="button" class="zh">${m.pool} <span>${pool.length}</span></button><div class="zc">${pool.map(chip).join('')||`<p class="em">${m.done}</p>`}</div></div><div class="sts">`;
+ for(let s=0;s<NS;s++){const ld=load[s];h+=`<div class="zone${ld>TK?' over':ld>0?' ok':''}" data-z="${s}"><button type="button" class="zh">${m.st} ${s+1} <span>${ld} s / ${TK} s</span></button><div class="lbar"><i style="width:${Math.min(100,ld/SC*100)}%"></i><em style="left:${TK/SC*100}%"></em></div><div class="zc">${tasks.filter(k=>asg[k.id]===s).map(chip).join('')}</div></div>`}
  lb.innerHTML=h+'</div>';lb.classList.toggle('picking',!!sel);
- const viol=[];tasks.forEach(k=>{const s=asg[k.id];if(s<0)return;k.p.forEach(q=>{if(asg[q]<0||asg[q]>s)viol.push(`${k.id} doit venir après ${q}`)})});
+ const viol=[];tasks.forEach(k=>{const s=asg[k.id];if(s<0)return;k.p.forEach(q=>{if(asg[q]<0||asg[q]>s)viol.push(m.must(k.id,q))})});
  const all=!pool.length,cyc=Math.max(...load),eff=all&&cyc?Math.round(SUM/(NS*cyc)*100):null;
- $('lm').innerHTML=`<div><b>${cyc} s</b><span>temps de cycle (takt ${TK} s)</span></div><div><b>${eff===null?'—':eff+' %'}</b><span>efficacité de la ligne</span></div><div><b>${viol.length}</b><span>contrainte${viol.length>1?'s':''} non respectée${viol.length>1?'s':''}</span></div>`;
+ $('lm').innerHTML=`<div><b>${cyc} s</b><span>${m.cyc}</span></div><div><b>${eff===null?'—':pct(eff)}</b><span>${m.eff}</span></div><div><b>${viol.length}</b><span>${m.con(viol.length)}</span></div>`;
  const won=all&&!viol.length&&cyc<=TK,lv=$('lv');
- if(lmsg){lv.textContent=lmsg;lmsg=''}
+ if(lsol)lv.textContent=m.solve(lsol.c.toLocaleString(loc()),lsol.ms.toLocaleString(loc(),{minimumFractionDigits:1,maximumFractionDigits:1}),lsol.bc,Math.round(SUM/(NS*lsol.bc)*100));
  else if(viol.length)lv.textContent=viol.join(' · ');
- else if(won)lv.textContent=`Ligne équilibrée : ${eff} % d'efficacité${eff===95?", l'optimum pour 4 postes.":'.'}`;
- else if(all)lv.textContent=`Un poste dépasse le takt de ${TK} s : déplacez une tâche.`;
- else lv.textContent=sel?`${sel} sélectionnée : choisissez un poste.`:'Sélectionnez une tâche, puis un poste.';
+ else if(won)lv.textContent=m.won(eff);
+ else if(all)lv.textContent=m.over;
+ else lv.textContent=sel?m.sel(sel):m.idle;
  lv.classList.toggle('win',won);
  if(won&&!lbWon)burst(lb);lbWon=won;
  if(fk){const el=lb.querySelector(fk);if(el)el.focus({preventScroll:true});fk=null}};
-const moveTo=(id,z)=>{asg[id]=z;sel=null;fk=`.zone[data-z="${z}"] .zh`;lbRender()};
-lb.addEventListener('click',e=>{const tk=e.target.closest('.tk');if(tk){sel=sel===tk.dataset.id?null:tk.dataset.id;fk=`.tk[data-id="${tk.dataset.id}"]`;lbRender();return}const z=e.target.closest('.zone');if(z&&sel)moveTo(sel,+z.dataset.z)});
+const moveTo=(id,z)=>{asg[id]=z;sel=null;lsol=null;fk=`.zone[data-z="${z}"] .zh`;lbRender()};
+lb.addEventListener('click',e=>{const tk=e.target.closest('.tk');if(tk){sel=sel===tk.dataset.id?null:tk.dataset.id;lsol=null;fk=`.tk[data-id="${tk.dataset.id}"]`;lbRender();return}const z=e.target.closest('.zone');if(z&&sel)moveTo(sel,+z.dataset.z)});
 lb.addEventListener('dragstart',e=>{const tk=e.target.closest('.tk');if(!tk)return;sel=tk.dataset.id;e.dataTransfer.setData('text/plain',sel);e.dataTransfer.effectAllowed='move';lb.classList.add('picking')});
 lb.addEventListener('dragover',e=>{if(e.target.closest('.zone'))e.preventDefault()});
 lb.addEventListener('drop',e=>{const z=e.target.closest('.zone');if(!z)return;e.preventDefault();const id=e.dataTransfer.getData('text/plain')||sel;if(id)moveTo(id,+z.dataset.z)});
 lb.addEventListener('dragend',()=>lb.classList.toggle('picking',!!sel));
-const lreset=()=>{tasks.forEach(k=>asg[k.id]=-1);sel=null;lbWon=false;lbRender()};
+const lreset=()=>{tasks.forEach(k=>asg[k.id]=-1);sel=null;lsol=null;lbWon=false;lbRender()};
 $('lreset').addEventListener('click',lreset);
-$('lsolve').addEventListener('click',()=>{const t0=performance.now(),n=tasks.length,ix={};tasks.forEach((k,i)=>ix[k.id]=i);const a=new Array(n).fill(0),L=new Array(NS);let best=null,bc=1e9,cnt=0;
+$('lsolve').addEventListener('click',()=>{const t0=performance.now(),n=tasks.length,ix={};tasks.forEach((k,i)=>ix[k.id]=i);const a=new Array(n).fill(0),LD=new Array(NS);let best=null,bc=1e9,cnt=0;
  for(let c=0,tot=NS**n;c<tot;c++){let x=c;for(let i=0;i<n;i++){a[i]=x%NS;x=(x-a[i])/NS}cnt++;let ok=true;
   for(let i=0;i<n&&ok;i++)for(const q of tasks[i].p)if(a[ix[q]]>a[i]){ok=false;break}
-  if(!ok)continue;L.fill(0);for(let i=0;i<n;i++)L[a[i]]+=tasks[i].t;const m=Math.max(...L);if(m<bc){bc=m;best=a.slice()}}
- const ms=performance.now()-t0;tasks.forEach((k,i)=>asg[k.id]=best[i]);sel=null;lbWon=false;
- lmsg=`Recherche exhaustive : ${cnt.toLocaleString('fr-CA')} combinaisons testées en ${ms.toFixed(1).replace('.',',')} ms. Temps de cycle optimal : ${bc} s, efficacité ${Math.round(SUM/(NS*bc)*100)} %.`;lbRender()});
-lreset();
+  if(!ok)continue;LD.fill(0);for(let i=0;i<n;i++)LD[a[i]]+=tasks[i].t;const m=Math.max(...LD);if(m<bc){bc=m;best=a.slice()}}
+ const ms=performance.now()-t0;tasks.forEach((k,i)=>asg[k.id]=best[i]);sel=null;lbWon=false;lsol={c:cnt,ms,bc};lbRender()});
+tasks.forEach(k=>asg[k.id]=-1);
 
 /* Onglets de l'atelier */
 const at=[...document.querySelectorAll('#atabs [role=tab]')],ap=[...document.querySelectorAll('.apan')];
@@ -643,32 +723,63 @@ const atab=i=>{at.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabInd
 at.forEach((b,i)=>b.addEventListener('click',()=>atab(i)));
 $('atabs').addEventListener('keydown',e=>{const i=at.indexOf(document.activeElement);if(i<0||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:at.length-1))%at.length;atab(n);at[n].focus()});
 
-/* Terminal */
-const tout=$('tout'),tin=$('tin'),hist=[];let hi=0;
+/* Terminal bilingue */
+const tout=$('tout'),tin=$('tin'),tsug=$('tsug'),hist=[];let hi=0,tUsed=false;
 const line=(txt,cls)=>{const d=document.createElement('div');if(cls)d.className=cls;d.textContent=txt;tout.appendChild(d);tout.scrollTop=tout.scrollHeight};
-const HELP=[['profil','qui je suis'],['experience','mon parcours professionnel'],['economies','économies réalisées chez ABB'],['competences','méthodes et logiciels'],['contact','me joindre'],['jeu','lancer le contrôle qualité'],['date','date et heure'],['effacer','vider le terminal']];
-const CMDS={
- aide:()=>{line('Commandes disponibles : tapez ou cliquez le mot en orange.');HELP.forEach(([c,d])=>{const r=document.createElement('div'),b=document.createElement('button');b.type='button';b.className='tc';b.dataset.c=c;b.textContent=c;r.append('  ',b,' '.repeat(14-c.length)+d);tout.appendChild(r)});tout.scrollTop=tout.scrollHeight;return[]},
- profil:()=>['Younes El Matar, CPI en génie industriel (Polytechnique Montréal).',"De l'atelier d'assemblage au comité exécutif : réduction des coûts,",'amélioration continue et gestion de projets manufacturiers.'],
- experience:()=>['2024 – auj.  ABB · spécialiste en ingénierie manufacturière, chef de projets','2023 – 2024  Bombardier · stagiaire en amélioration continue (+15 %)','2022 – 2024  Canadian Tire · superviseur'],
- economies:()=>['2025  '+'█'.repeat(15)+'  300 k$ US','2026  '+'█'.repeat(21)+'  420 k$ US','Total 720 k$ US · +40 % en un an'],
- competences:()=>['Lean       5S, Kaizen, travail standardisé, études de temps, balancement','Projets    rentabilité, faisabilité, budget, stage-gate, feuilles de route','Logiciels  SolidWorks, AutoCAD, CATIA, SAP, Power BI, Python, VBA, SQL, HTML'],
- contact:()=>['Téléphone  +1 (514) 557-8708','Courriel   '+MAIL],
- jeu:()=>{atab(0);$('atelier').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(start,450);return['Lancement du contrôle qualité…']},
- date:()=>[new Date().toLocaleString('fr-CA',{dateStyle:'full',timeStyle:'short'})],
- effacer:()=>{tout.textContent='';return[]},
- 'sudo embaucher':()=>['[sudo] vérification du profil… ok','Accès accordé.','Prochaine étape : un appel avec Younes au +1 (514) 557-8708.']};
 const norm=x=>x.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
-const alias={help:'aide',clear:'effacer',cls:'effacer',game:'jeu',jouer:'jeu',whoami:'profil',parcours:'experience',courriel:'contact',telephone:'contact',email:'contact',skills:'competences'};HELP.forEach(([c,d])=>alias[norm(d)]=c);
+const TC=[
+ {id:'profil',n:{fr:'profil',en:'profile'},d:{fr:'qui je suis',en:'who I am'},o:{
+  fr:['Younes El Matar, CPI en génie industriel (Polytechnique Montréal).',"De l'atelier d'assemblage au comité exécutif : réduction des coûts,",'amélioration continue et gestion de projets manufacturiers.'],
+  en:['Younes El Matar, CEP in industrial engineering (Polytechnique Montréal).','From the assembly floor to the executive committee: cost reduction,','continuous improvement and manufacturing project management.']}},
+ {id:'experience',n:{fr:'experience',en:'experience'},d:{fr:'mon parcours professionnel',en:'my professional background'},o:{
+  fr:['2024 – auj.  ABB · spécialiste en ingénierie manufacturière, chef de projets','2023 – 2024  Bombardier · stagiaire en amélioration continue (+15 %)','2022 – 2024  Canadian Tire · superviseur'],
+  en:['2024 – now   ABB · manufacturing engineering specialist, project manager','2023 – 2024  Bombardier · continuous improvement intern (+15%)','2022 – 2024  Canadian Tire · supervisor']}},
+ {id:'economies',n:{fr:'economies',en:'savings'},d:{fr:'économies réalisées chez ABB',en:'savings delivered at ABB'},o:{
+  fr:['2025  '+'█'.repeat(15)+'  300 k$ US','2026  '+'█'.repeat(21)+'  420 k$ US','Total 720 k$ US · +40 % en un an'],
+  en:['2025  '+'█'.repeat(15)+'  US$300K','2026  '+'█'.repeat(21)+'  US$420K','Total US$720K · +40% in one year']}},
+ {id:'competences',n:{fr:'competences',en:'skills'},d:{fr:'méthodes et logiciels',en:'methods and software'},o:{
+  fr:['Lean       5S, Kaizen, travail standardisé, études de temps, balancement','Projets    rentabilité, faisabilité, budget, stage-gate, feuilles de route','Logiciels  SolidWorks, AutoCAD, CATIA, SAP, Power BI, Python, VBA, SQL, HTML'],
+  en:['Lean       5S, Kaizen, standardized work, time studies, line balancing','Projects   business cases, feasibility, budgeting, stage-gate, roadmaps','Software   SolidWorks, AutoCAD, CATIA, SAP, Power BI, Python, VBA, SQL, HTML']}},
+ {id:'contact',n:{fr:'contact',en:'contact'},d:{fr:'me joindre',en:'how to reach me'},o:{
+  fr:['Téléphone  +1 (514) 557-8708','Courriel   '+MAIL],en:['Phone  +1 (514) 557-8708','Email  '+MAIL]}},
+ {id:'jeu',n:{fr:'jeu',en:'game'},d:{fr:'lancer le contrôle qualité',en:'start the quality inspection game'}},
+ {id:'date',n:{fr:'date',en:'date'},d:{fr:'date et heure',en:'date and time'}},
+ {id:'effacer',n:{fr:'effacer',en:'clear'},d:{fr:'vider le terminal',en:'clear the terminal'}}];
+const A={aide:'help',help:'help',cls:'effacer',whoami:'profil',parcours:'experience',career:'experience',courriel:'contact',email:'contact',telephone:'contact',phone:'contact',jouer:'jeu',play:'jeu','sudo embaucher':'sudo','sudo hire':'sudo',competence:'competences',skill:'competences',economie:'economies',saving:'economies'};
+TC.forEach(c=>['fr','en'].forEach(l=>{A[norm(c.n[l])]=c.id;A[norm(c.d[l])]=c.id}));
 const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const q=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=q}}return d[b.length]};
-const exec=raw=>{const c=norm(raw);line('visiteur@cv:~$ '+raw,'cmd');if(!c)return;hist.push(raw);hi=hist.length;const f=CMDS[alias[c]||c];
- if(f){f().forEach(l=>line(l));return}if(c.startsWith('sudo')){line('Permission refusée. Essayez : sudo embaucher','err');return}
- const near=Object.keys(CMDS).map(k=>[k,lev(c,k)]).sort((a,b)=>a[1]-b[1])[0];line(`Commande introuvable : ${raw.trim()}.`+(near&&near[1]<=2?` Vouliez-vous dire ${near[0]} ?`:' Tapez aide.'),'err')};
-tout.addEventListener('click',e=>{const b=e.target.closest('.tc');if(b){exec(b.dataset.c);tin.focus({preventScroll:true})}});
+const help=()=>{const m=X[L].tm;line(m.help);TC.forEach(c=>{const r=document.createElement('div'),b=document.createElement('button'),nm=c.n[L];b.type='button';b.className='tc';b.dataset.c=nm;b.textContent=nm;r.append('  ',b,' '.repeat(Math.max(2,14-nm.length))+c.d[L]);tout.appendChild(r)});tout.scrollTop=tout.scrollHeight};
+const runC=id=>{const m=X[L].tm;
+ if(id==='effacer'){tout.textContent='';return}
+ if(id==='jeu'){atab(0);$('atelier').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(start,450);line(m.game);return}
+ if(id==='date'){line(new Date().toLocaleString(loc(),{dateStyle:'full',timeStyle:'short'}));return}
+ TC.find(c=>c.id===id).o[L].forEach(l=>line(l))};
+const exec=raw=>{tUsed=true;const m=X[L].tm,c=norm(raw);line(m.prompt+' '+raw,'cmd');if(!c)return;hist.push(raw);hi=hist.length;const id=A[c];
+ if(id==='help'){help();return}
+ if(id==='sudo'){m.sudo.forEach(l=>line(l));return}
+ if(id){runC(id);return}
+ if(c.startsWith('sudo')){line(m.deny,'err');return}
+ const near=[m.helpName,...TC.map(x=>x.n[L])].map(k=>[k,lev(c,k)]).sort((a,b)=>a[1]-b[1])[0];
+ line(m.nf(raw.trim())+(near[1]<=2?m.dym(near[0]):m.th),'err')};
 $('tform').addEventListener('submit',e=>{e.preventDefault();exec(tin.value);tin.value=''});
-tin.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();if(hi>0){hi--;tin.value=hist[hi]}}else if(e.key==='ArrowDown'){e.preventDefault();if(hi<hist.length-1){hi++;tin.value=hist[hi]}else{hi=hist.length;tin.value=''}}else if(e.key==='Tab'){const v=tin.value.trim().toLowerCase(),m=Object.keys(CMDS).filter(k=>k.startsWith(v));if(v&&m.length===1){e.preventDefault();tin.value=m[0]}}});
-$('tsug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)exec(b.textContent)});
-line('CV de Younes El Matar · terminal interactif');line('Tapez aide, ou touchez une commande ci-dessous.');
+tin.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();if(hi>0){hi--;tin.value=hist[hi]}}else if(e.key==='ArrowDown'){e.preventDefault();if(hi<hist.length-1){hi++;tin.value=hist[hi]}else{hi=hist.length;tin.value=''}}else if(e.key==='Tab'){const v=norm(tin.value),m=[X[L].tm.helpName,...TC.map(c=>c.n[L])].filter(k=>k.startsWith(v));if(v&&m.length===1){e.preventDefault();tin.value=m[0]}}});
+tsug.addEventListener('click',e=>{const b=e.target.closest('button');if(b)exec(b.textContent)});
+tout.addEventListener('click',e=>{const b=e.target.closest('.tc');if(b){exec(b.dataset.c);tin.focus({preventScroll:true})}});
+const termLang=()=>{const m=X[L].tm;tsug.innerHTML=m.sug.map(s=>`<button type="button">${s}</button>`).join('');if(!tUsed){tout.textContent='';m.intro.forEach(l=>line(l))}else line(m.lang)};
+
+/* Langue : français ou anglais */
+const FRH=new Map(),FRA=new Map(),tEls=[...document.querySelectorAll('[data-t]')],aEls=[...document.querySelectorAll('[data-ta]')];
+tEls.forEach(e=>FRH.set(e,e.innerHTML));
+aEls.forEach(e=>{const [a,k]=e.dataset.ta.split(':');FRA.set(e,[a,k,e.getAttribute(a)])});
+const lsw=$('lsw');
+const applyLang=l=>{L=l;DOC.lang=l;lsw.dataset.l=l;lsw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ tEls.forEach(e=>{const v=l==='en'?EN[e.dataset.t]:undefined;e.innerHTML=v??FRH.get(e)});
+ aEls.forEach(e=>{const [a,k,fr]=FRA.get(e);e.setAttribute(a,l==='en'?EN[k]:fr)});
+ document.querySelectorAll('[data-n]').forEach(el=>{if(!el._a)el.textContent=fmtN(el,el.dataset.n)});
+ renderScale();show(cur);renderFilters();filt(curF);renderLegend();ovRender();draw();hud();lbRender();termLang()};
+const setLang=l=>{if(l===L)return;store.set('cv-lang',l);if(RM){applyLang(l);return}DOC.classList.add('sw');setTimeout(()=>{applyLang(l);requestAnimationFrame(()=>requestAnimationFrame(()=>DOC.classList.remove('sw')))},260)};
+lsw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
+applyLang(store.get('cv-lang')==='en'?'en':'fr');
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
